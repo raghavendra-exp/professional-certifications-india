@@ -62,6 +62,12 @@ function MainAppContent() {
       return [];
     }
 
+    if (currentView === 'certifications_list') {
+      return [
+        { label: 'All Certifications Directory', hindiLabel: 'सभी प्रमाणपत्र निर्देशिका', path: 'certifications_list', active: true },
+      ];
+    }
+
     if (currentView === 'certification_detail' && certObj) {
       return [
         { label: 'Certifications', hindiLabel: 'प्रमाणपत्र', path: 'dashboard' },
@@ -228,8 +234,17 @@ function MainAppContent() {
               />
             )}
 
+            {currentView === 'certifications_list' && (
+              <Dashboard
+                onNavigate={handleNavigate}
+                onOpenSearch={() => setIsSearchOpen(true)}
+                catalogOnly
+              />
+            )}
+
             {currentView === 'certification_detail' && (
               <CertificationDetail
+                key={selectedCertId}
                 certificationId={selectedCertId}
                 onNavigate={handleNavigate}
               />
@@ -237,6 +252,7 @@ function MainAppContent() {
 
             {currentView === 'practice_hub' && (
               <PracticeHub
+                key={`practice-${selectedCertId}`}
                 initialCertId={selectedCertId}
                 onNavigate={handleNavigate}
               />
@@ -244,6 +260,7 @@ function MainAppContent() {
 
             {currentView === 'mock_test_hub' && (
               <MockTestHub
+                key={`mock-${selectedCertId}`}
                 initialCertId={selectedCertId}
                 onNavigate={handleNavigate}
               />
@@ -251,6 +268,7 @@ function MainAppContent() {
 
             {currentView === 'syllabus_engine' && (
               <SyllabusEngine
+                key={`syllabus-${selectedCertId}`}
                 initialCertId={selectedCertId}
                 onNavigate={handleNavigate}
               />
@@ -273,7 +291,16 @@ function MainAppContent() {
             )}
 
             {(currentView === 'regulatory_updates' || currentView === 'tax_updates' || currentView === 'current_affairs') && (
-              <UpdatesAndCurrentAffairs />
+              <UpdatesAndCurrentAffairs
+                key={currentView}
+                initialFilter={
+                  currentView === 'tax_updates'
+                    ? 'BUDGET_TAX'
+                    : currentView === 'current_affairs'
+                    ? 'CIRCULAR'
+                    : 'ALL'
+                }
+              />
             )}
 
             {currentView === 'revision_flashcards' && (

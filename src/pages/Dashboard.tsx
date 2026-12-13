@@ -1,18 +1,14 @@
 import React, { useState } from 'react';
 import { 
-  Award, 
   HelpCircle, 
   Clock, 
-  Layers, 
   ArrowRight, 
   CheckCircle, 
   Sparkles, 
   FileText, 
   TrendingUp, 
-  ShieldCheck, 
   Compass, 
   Scale, 
-  BookOpen, 
   Calculator,
   ChevronRight,
   Search
@@ -20,30 +16,34 @@ import {
 import { useLanguage } from '../context/LanguageContext';
 import { certificationsData } from '../data/certifications';
 import { regulatoryAndCurrentAffairsData } from '../data/updatesAndNotifications';
-import type { CategoryType } from '../types';
 
 interface DashboardProps {
   onNavigate: (view: string, id?: string) => void;
   onOpenSearch: () => void;
+  catalogOnly?: boolean;
 }
 
-export const Dashboard: React.FC<DashboardProps> = ({ onNavigate, onOpenSearch }) => {
+export const Dashboard: React.FC<DashboardProps> = ({ onNavigate, onOpenSearch, catalogOnly = false }) => {
   const { isHindi } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
 
   const categories: { id: string; label: string; hindiLabel: string }[] = [
-    { id: 'ALL', label: 'All Certifications', hindiLabel: 'सभी प्रमाणपत्र' },
-    { id: 'ACCOUNTING_FINANCE', label: 'Accounting & Finance', hindiLabel: 'लेखांकन एवं वित्त' },
+    { id: 'ALL', label: `All Certifications (${certificationsData.length})`, hindiLabel: `सभी प्रमाणपत्र (${certificationsData.length})` },
+    { id: 'ACCOUNTING_FINANCE', label: 'Accounting & CPA', hindiLabel: 'लेखांकन एवं सीपीए' },
     { id: 'COMPANY_SECRETARIAL', label: 'Company Secretarial', hindiLabel: 'कंपनी सेक्रेटरी' },
-    { id: 'COST_MANAGEMENT_ACCOUNTING', label: 'Cost & Management Accounting', hindiLabel: 'लागत लेखांकन' },
-    { id: 'INVESTMENT', label: 'Investment & Equity', hindiLabel: 'निवेश एवं इक्विटी' },
-    { id: 'RISK_MANAGEMENT', label: 'Risk Management', hindiLabel: 'जोखिम प्रबंधन' },
+    { id: 'COST_MANAGEMENT_ACCOUNTING', label: 'Cost Accounting (CMA)', hindiLabel: 'लागत लेखांकन' },
+    { id: 'AUDIT', label: 'Internal Audit (CIA)', hindiLabel: 'आंतरिक लेखापरीक्षा' },
+    { id: 'INVESTMENT', label: 'Investment (CFA)', hindiLabel: 'निवेश एवं इक्विटी' },
+    { id: 'RISK_MANAGEMENT', label: 'Risk (FRM)', hindiLabel: 'जोखिम प्रबंधन' },
     { id: 'BANKING', label: 'Banking (IIBF)', hindiLabel: 'बैंकिंग (आईआईबीएफ)' },
+    { id: 'INSURANCE', label: 'Insurance (III / IC-38)', hindiLabel: 'बीमा योग्यता' },
+    { id: 'ACTUARIAL', label: 'Actuarial (IAI)', hindiLabel: 'बीमांकिक विज्ञान' },
     { id: 'SECURITIES_CAPITAL_MARKETS', label: 'Securities (NISM)', hindiLabel: 'प्रतिभूतियां (एनआईएसएम)' },
     { id: 'CYBERSECURITY', label: 'IS Audit & Cyber', hindiLabel: 'साइबर सुरक्षा एवं ऑडिट' },
-    { id: 'INFORMATION_TECHNOLOGY', label: 'Cloud & Architecture', hindiLabel: 'क्लाउड एवं आईटी' },
-    { id: 'PROJECT_MANAGEMENT', label: 'Project Management', hindiLabel: 'परियोजना प्रबंधन' },
-    { id: 'STATUTORY_REGULATORY', label: 'Statutory Regulatory Exams', hindiLabel: 'सांविधिक विनियामक' },
+    { id: 'INFORMATION_TECHNOLOGY', label: 'Cloud & IT', hindiLabel: 'क्लाउड एवं आईटी' },
+    { id: 'PROJECT_MANAGEMENT', label: 'Project Mgmt (PMP)', hindiLabel: 'परियोजना प्रबंधन' },
+    { id: 'HUMAN_RESOURCES', label: 'HR (SHRM-CP)', hindiLabel: 'मानव संसाधन' },
+    { id: 'STATUTORY_REGULATORY', label: 'RBI / SEBI Exams', hindiLabel: 'सांविधिक विनियामक' },
   ];
 
   const filteredCerts = selectedCategory === 'ALL'
@@ -52,7 +52,9 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate, onOpenSearch }
 
   return (
     <div className="space-y-10 pb-16">
-      {/* Hero Section */}
+      {!catalogOnly && (
+        <>
+          {/* Hero Section */}
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white p-6 sm:p-10 lg:p-12 shadow-2xl border border-blue-900/40">
         <div className="absolute top-0 right-0 -mr-16 -mt-16 w-80 h-80 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-1/3 -mb-20 w-96 h-96 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none" />
@@ -117,13 +119,21 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate, onOpenSearch }
               <Compass className="w-4 h-4 text-indigo-400" />
               <span>{isHindi ? 'मुझे कौन सा एग्जाम देना चाहिए?' : 'Which Certification Should I Take?'}</span>
             </button>
+
+            <button
+              onClick={onOpenSearch}
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-white text-sm font-semibold border border-white/15 transition-all"
+            >
+              <Search className="w-4 h-4 text-blue-300" />
+              <span>{isHindi ? 'त्वरित खोज (Ctrl+K)' : 'Quick Search'}</span>
+            </button>
           </div>
 
           {/* Value Metrics Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-800/80 text-xs">
             <div>
-              <span className="block font-bold text-lg text-white font-mono">1,000+</span>
-              <span className="text-slate-400">{isHindi ? 'अभ्यास प्रश्न' : 'Practice Questions'}</span>
+              <span className="block font-bold text-lg text-white font-mono">{certificationsData.length}</span>
+              <span className="text-slate-400">{isHindi ? 'प्रमुख प्रमाणपत्र' : 'Verified Credentials'}</span>
             </div>
             <div>
               <span className="block font-bold text-lg text-amber-400 font-mono">23+</span>
@@ -134,8 +144,8 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate, onOpenSearch }
               <span className="text-slate-400">{isHindi ? 'कॉपीराइट-सुरक्षित डेटा' : 'Copyright-Safe Material'}</span>
             </div>
             <div>
-              <span className="block font-bold text-lg text-blue-400 font-mono">2026/27</span>
-              <span className="text-slate-400">{isHindi ? 'अद्यतन विनियामक नियम' : 'Current Active Rules'}</span>
+              <span className="block font-bold text-lg text-blue-400 font-mono">Dec 2026</span>
+              <span className="text-slate-400">{isHindi ? 'अद्यतन विनियामक नियम' : 'Verified Active Rules'}</span>
             </div>
           </div>
         </div>
@@ -273,6 +283,8 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate, onOpenSearch }
           </button>
         </div>
       </section>
+        </>
+      )}
 
       {/* Main Certifications Catalog Section */}
       <section className="space-y-6">

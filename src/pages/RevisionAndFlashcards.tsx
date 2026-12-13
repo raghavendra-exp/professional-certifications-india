@@ -2,11 +2,6 @@ import React, { useState } from 'react';
 import { 
   RotateCcw, 
   CheckCircle, 
-  HelpCircle, 
-  Sparkles, 
-  Calendar, 
-  Layers, 
-  ArrowRight,
   Eye
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';

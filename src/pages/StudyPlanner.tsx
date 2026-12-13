@@ -1,13 +1,7 @@
 import React, { useState } from 'react';
 import { 
   Calendar, 
-  Clock, 
-  CheckCircle2, 
-  Sparkles, 
-  ArrowRight, 
-  Download, 
-  BookOpen, 
-  AlertCircle 
+  Clock
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { certificationsData } from '../data/certifications';
@@ -21,11 +15,11 @@ export const StudyPlanner: React.FC = () => {
   const [weakArea, setWeakArea] = useState<string>('Taxation & Law');
 
   const selectedCert = certificationsData.find(c => c.id === selectedCertId) || certificationsData[0];
+  const [todayTs] = useState<number>(() => Date.now());
 
   // Calculate days left
-  const today = new Date();
   const target = new Date(targetExamDate);
-  const diffTime = Math.max(0, target.getTime() - today.getTime());
+  const diffTime = Math.max(0, target.getTime() - todayTs);
   const daysLeft = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
   const totalStudyHoursPlanned = daysLeft * dailyHours;
 
@@ -196,10 +190,14 @@ export const StudyPlanner: React.FC = () => {
           <div className="space-y-3 text-xs">
             <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 space-y-1">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 font-bold">
-                <span className="text-slate-800 dark:text-slate-200">Phase 1: Comprehensive Syllabus Coverage</span>
+                <span className="text-slate-800 dark:text-slate-200">
+                  Phase 1: {selectedCert.acronym} Syllabus & Priority ({weakArea || 'Core Topics'})
+                </span>
                 <span className="text-blue-600 font-mono text-[11px] sm:text-xs">Days 1 – {Math.round(daysLeft * 0.6)}</span>
               </div>
-              <p className="text-slate-500">Complete all chapters, illustrations, and primary institute modules.</p>
+              <p className="text-slate-500">
+                Complete {selectedCert.name} ({selectedCert.levels.length} level(s)) modules with dedicated remediation for {weakArea || 'weak areas'}.
+              </p>
             </div>
 
             <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 space-y-1">

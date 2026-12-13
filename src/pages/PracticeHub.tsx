@@ -5,13 +5,12 @@ import {
   XCircle, 
   Bookmark, 
   BookmarkCheck, 
-  ShieldAlert, 
   RotateCcw, 
   Filter, 
   Sparkles, 
   ChevronRight, 
-  Award,
-  ChevronLeft
+  ChevronLeft,
+  Search
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useUserProgress } from '../context/UserProgressContext';
@@ -35,6 +34,7 @@ export const PracticeHub: React.FC<PracticeHubProps> = ({ initialCertId, onNavig
   const [selectedCert, setSelectedCert] = useState<string>(initialCertId || 'ALL');
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('ALL');
   const [selectedSourceType, setSelectedSourceType] = useState<string>('ALL');
+  const [searchTerm, setSearchTerm] = useState<string>('');
   const [practiceMode, setPracticeMode] = useState<'drill' | 'card'>('drill');
   
   // Single question card view index
@@ -44,10 +44,18 @@ export const PracticeHub: React.FC<PracticeHubProps> = ({ initialCertId, onNavig
   const [userSelections, setUserSelections] = useState<Record<string, number>>({});
   const [revealedSolutions, setRevealedSolutions] = useState<Record<string, boolean>>({});
 
+  const qSearch = searchTerm.toLowerCase().trim();
   const filteredQuestions = questionsData.filter(q => {
     if (selectedCert !== 'ALL' && q.certificationId !== selectedCert) return false;
     if (selectedDifficulty !== 'ALL' && q.difficulty !== selectedDifficulty) return false;
     if (selectedSourceType !== 'ALL' && q.sourceType !== selectedSourceType) return false;
+    if (qSearch) {
+      const matchesText =
+        q.question.toLowerCase().includes(qSearch) ||
+        (q.hindiQuestion && q.hindiQuestion.includes(qSearch)) ||
+        q.tags.some(t => t.toLowerCase().includes(qSearch));
+      if (!matchesText) return false;
+    }
     return true;
   });
 
@@ -78,7 +86,10 @@ export const PracticeHub: React.FC<PracticeHubProps> = ({ initialCertId, onNavig
     setCurrentIndex(0);
   };
 
-  const activeQuestion = filteredQuestions[currentIndex] || filteredQuestions[0];
+  const safeIndex = Math.min(currentIndex, Math.max(0, filteredQuestions.length - 1));
+  const displayedQuestions = practiceMode === 'card' && filteredQuestions[safeIndex]
+    ? [filteredQuestions[safeIndex]]
+    : filteredQuestions;
 
   return (
     <div className="space-y-6 pb-16">
@@ -170,6 +181,42 @@ export const PracticeHub: React.FC<PracticeHubProps> = ({ initialCertId, onNavig
             <option value="ORIGINAL PRACTICE">ORIGINAL PRACTICE</option>
             <option value="PYQ-STYLE">PYQ-STYLE</option>
           </select>
+
+          <div className="relative w-full sm:w-48">
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={e => {
+                setSearchTerm(e.target.value);
+                setCurrentIndex(0);
+              }}
+              placeholder={isHindi ? 'टॉपिक खोजें...' : 'Filter by keyword...'}
+              className="w-full pl-8 pr-2.5 py-2 sm:py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 outline-hidden"
+            />
+          </div>
+
+          <div className="flex items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-0.5 w-full sm:w-auto">
+            <button
+              onClick={() => setPracticeMode('drill')}
+              className={`flex-1 sm:flex-initial px-2.5 py-1 rounded-lg font-semibold transition-colors ${
+                practiceMode === 'drill' ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-400'
+              }`}
+            >
+              {isHindi ? 'सूची' : 'All'}
+            </button>
+            <button
+              onClick={() => {
+                setPracticeMode('card');
+                setCurrentIndex(0);
+              }}
+              className={`flex-1 sm:flex-initial px-2.5 py-1 rounded-lg font-semibold transition-colors ${
+                practiceMode === 'card' ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-400'
+              }`}
+            >
+              {isHindi ? 'एकल कार्ड' : 'Card'}
+            </button>
+          </div>
         </div>
 
         <span className="hidden sm:inline-block ml-auto font-mono font-bold text-slate-500 dark:text-slate-400 shrink-0">
@@ -189,6 +236,7 @@ export const PracticeHub: React.FC<PracticeHubProps> = ({ initialCertId, onNavig
               setSelectedCert('ALL');
               setSelectedDifficulty('ALL');
               setSelectedSourceType('ALL');
+              setSearchTerm('');
             }}
             className="text-xs text-blue-600 font-semibold underline"
           >
@@ -197,7 +245,8 @@ export const PracticeHub: React.FC<PracticeHubProps> = ({ initialCertId, onNavig
         </div>
       ) : (
         <div className="space-y-6">
-          {filteredQuestions.map((q, qIndex) => {
+          {displayedQuestions.map((q, qIndex) => {
+            const displayNumber = practiceMode === 'card' ? safeIndex + 1 : qIndex + 1;
             const isAnswered = userSelections[q.id] !== undefined;
             const selectedOpt = userSelections[q.id];
             const isCorrect = selectedOpt === q.answer;
@@ -212,7 +261,7 @@ export const PracticeHub: React.FC<PracticeHubProps> = ({ initialCertId, onNavig
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-mono">
-                      Q{qIndex + 1}
+                      Q{displayNumber}
                     </span>
                     <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
                       q.sourceType === 'OFFICIAL SAMPLE QUESTION'
@@ -336,6 +385,30 @@ export const PracticeHub: React.FC<PracticeHubProps> = ({ initialCertId, onNavig
               </div>
             );
           })}
+
+          {practiceMode === 'card' && filteredQuestions.length > 1 && (
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+              <button
+                onClick={() => setCurrentIndex(Math.max(0, safeIndex - 1))}
+                disabled={safeIndex === 0}
+                className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold flex items-center justify-center gap-1.5 disabled:opacity-40"
+              >
+                <ChevronLeft className="w-4 h-4" />
+                <span>{isHindi ? 'पिछला प्रश्न' : 'Previous Question'}</span>
+              </button>
+              <span className="text-center text-xs font-mono font-semibold text-slate-500">
+                {safeIndex + 1} / {filteredQuestions.length}
+              </span>
+              <button
+                onClick={() => setCurrentIndex(Math.min(filteredQuestions.length - 1, safeIndex + 1))}
+                disabled={safeIndex >= filteredQuestions.length - 1}
+                className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 disabled:opacity-40"
+              >
+                <span>{isHindi ? 'अगला प्रश्न' : 'Next Question'}</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -2,13 +2,7 @@ import React, { useState } from 'react';
 import { 
   UserCheck, 
   Plus, 
-  Trash2, 
-  Award, 
-  Calendar, 
-  Clock, 
-  CheckCircle2, 
-  Download, 
-  FileText 
+  Trash2
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useUserProgress } from '../context/UserProgressContext';
@@ -23,7 +17,7 @@ export const RenewalAndCpeTracker: React.FC = () => {
   const [activityTitle, setActivityTitle] = useState<string>('');
   const [provider, setProvider] = useState<string>('');
   const [hoursEarned, setHoursEarned] = useState<number>(4);
-  const [dateCompleted, setDateCompleted] = useState<string>(new Date().toISOString().split('T')[0]);
+  const [dateCompleted, setDateCompleted] = useState<string>(() => new Date().toISOString().split('T')[0]);
   const [certificateNumber, setCertificateNumber] = useState<string>('');
   const [cycleYear, setCycleYear] = useState<string>('2026-2027');
 
@@ -199,6 +193,18 @@ export const RenewalAndCpeTracker: React.FC = () => {
                 placeholder="e.g. CERT-2026-098"
                 value={certificateNumber}
                 onChange={e => setCertificateNumber(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono"
+              />
+            </div>
+
+            <div>
+              <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+                {isHindi ? 'नवीनीकरण चक्र वर्ष' : 'CPE / Renewal Cycle Year'}
+              </label>
+              <input
+                type="text"
+                value={cycleYear}
+                onChange={e => setCycleYear(e.target.value)}
                 className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono"
               />
             </div>

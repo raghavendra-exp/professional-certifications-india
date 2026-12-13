@@ -452,7 +452,7 @@ export const certificationsData: Certification[] = [
         id: 'ca-final',
         name: 'Final Level',
         hindiName: 'फाइनल स्तर',
-        examFrequency: 'Thrice a year: May, November (or January/September cycle transitions)',
+        examFrequency: 'Twice a year: May and November (Foundation & Intermediate held thrice a year: Jan, May, Sep)',
         totalPapers: 6,
         passingRules: '40% in each paper, 50% aggregate per group. Must also pass SPOM Sets A & B before Final exams.',
         papers: [
@@ -1121,15 +1121,15 @@ export const certificationsData: Certification[] = [
     description: 'Globally recognized investment credential covering Ethical & Professional Standards, Quantitative Methods, Economics, Financial Statement Analysis, Corporate Issuers, Equity Investments, Fixed Income, Derivatives, Alternative Investments, and Portfolio Management.',
     hindiDescription: 'नैतिक और व्यावसायिक मानकों, वित्तीय विवरण विश्लेषण, इक्विटी, फिक्स्ड इनकम, डेरिवेटिव्स और पोर्टफोलियो प्रबंधन को कवर करने वाला वैश्विक स्तर पर मान्यता प्राप्त निवेश क्रेडेंशियल।',
     latestNotification: {
-      title: 'CFA Program Evolution Updates: Practical Skills Modules & Level III Pathways',
-      hindiTitle: 'सीएफए प्रोग्राम इवोल्यूशन: प्रैक्टिकल स्किल्स मॉड्यूल एवं लेवल 3 स्पेशलाइजेशन',
-      date: '2026-05-01',
+      title: 'CFA Program 2026–2027 Updates: Zero Enrollment Fee, Practical Skills Modules & L3 Pathways',
+      hindiTitle: 'सीएफए प्रोग्राम 2026–2027 अपडेट: शून्य नामांकन शुल्क, प्रैक्टिकल स्किल्स मॉड्यूल एवं लेवल 3 पाथवे',
+      date: '2026-11-01',
       link: 'https://www.cfainstitute.org/programs/cfa/curriculum/evolution',
-      summary: 'Mandatory completion of Practical Skills Modules (PSMs in Python, Financial Modeling, Analyst Skills) before score release, plus specialized Level III pathways in Portfolio Management, Private Wealth, and Private Markets.',
-      hindiSummary: 'स्कोर रिलीज से पहले प्रैक्टिकल स्किल्स मॉड्यूल (पायथन, फाइनेंशियल मॉडलिंग) अनिवार्य, साथ ही लेवल 3 में पोर्टफोलियो मैनेजमेंट, प्राइवेट वेल्थ और प्राइवेट मार्केट्स में स्पेशलाइजेशन पाथवे।',
-      schemeVersion: 'CFA Evolution 2024–2026 / Active',
+      summary: 'One-time USD 350 enrollment fee eliminated; mandatory Practical Skills Modules (Python, Financial Modeling) included at no extra cost before results release, plus specialized Level III pathways.',
+      hindiSummary: 'एकमुश्त $350 नामांकन शुल्क समाप्त; परिणाम से पहले प्रैक्टिकल स्किल्स मॉड्यूल (पायथन, फाइनेंशियल मॉडलिंग) बिना अतिरिक्त शुल्क के अनिवार्य, साथ ही लेवल 3 स्पेशलाइजेशन पाथवे।',
+      schemeVersion: 'CFA 2026–2027 / Active',
     },
-    currentSchemeYear: '2025–2026 Curriculum',
+    currentSchemeYear: '2026–2027 Curriculum',
     eligibility: {
       minimumEducation: 'Bachelor\'s degree (or equivalent), or undergraduate student within 23 months of graduation for Level I.',
       hindiMinimumEducation: 'स्नातक डिग्री (या समकक्ष), या लेवल 1 हेतु स्नातक पूरा होने में 23 महीने शेष रहने वाले छात्र।',
@@ -1144,12 +1144,12 @@ export const certificationsData: Certification[] = [
       'No level exemptions within the CFA Program.'
     ],
     feeStructure: {
-      registrationFee: '$350 (One-time Enrollment Fee)',
-      examinationFee: '$990 (Early Bird) / $1,290 (Standard) per Level',
-      estimatedPreparationCost: '$3,500 – $5,000 (Total program fees + prep material)',
+      registrationFee: '$0 (One-time $350 Enrollment Fee eliminated)',
+      examinationFee: 'L1 & L2: $1,140 (Early) / $1,490 (Std); L3: $1,240 (Early) / $1,590 (Std)',
+      estimatedPreparationCost: '$3,600 – $5,200 (All 3 levels + 18% GST in India)',
       currency: 'USD ($)',
-      officialFeeNote: 'All fees are in US Dollars payable via credit card or international wire to CFA Institute.',
-      hindiOfficialFeeNote: 'सभी शुल्क अमेरिकी डॉलर में सीधे सीएफए इंस्टीट्यूट को देय हैं।'
+      officialFeeNote: 'All fees are in US Dollars payable directly to CFA Institute (18% GST applies in India).',
+      hindiOfficialFeeNote: 'सभी शुल्क अमेरिकी डॉलर में सीधे सीएफए इंस्टीट्यूट को देय हैं (भारत में 18% जीएसटी लागू)।'
     },
     passingCriteria: 'Determined by the Board of Governors via the Minimum Passing Score (MPS) methodology after each exam window (typically ~65%-72%).',
     practicalTraining: {
@@ -2707,6 +2707,735 @@ export const certificationsData: Certification[] = [
               { id: 'sec-d3', name: 'Security Architecture (18%)', topics: [{ id: 'sec-t3', name: 'Network Topologies, Cloud Security Models, Data Protection & Resilience', keyConcepts: ['Microsegmentation, SASE, CASB, RAID, Backups'] }] },
               { id: 'sec-d4', name: 'Security Operations (28%)', topics: [{ id: 'sec-t4', name: 'Monitoring, SIEM/SOAR, Incident Response, Forensics & Asset Management', keyConcepts: ['Log analysis, Memory dump analysis, Chain of custody'] }] },
               { id: 'sec-d5', name: 'Security Program Management and Oversight (20%)', topics: [{ id: 'sec-t5', name: 'Governance, Risk Management, Compliance Frameworks (NIST, ISO) & Audits', keyConcepts: ['Third-party risk, Business Impact Analysis, Privacy regulations'] }] }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  // 16. US CPA - AICPA / NASBA (CPA Evolution)
+  {
+    id: 'us-cpa',
+    acronym: 'CPA',
+    name: 'US Certified Public Accountant (CPA Evolution)',
+    hindiName: 'यूएस सर्टिफाइड पब्लिक अकाउंटेंट (सीपीए)',
+    category: 'ACCOUNTING_FINANCE',
+    categoryLabel: 'International Accounting & Audit',
+    hindiCategoryLabel: 'अंतर्राष्ट्रीय लेखांकन एवं ऑडिट',
+    institute: 'AICPA & NASBA (Prometric Testing in India)',
+    hindiInstitute: 'एआईसीपीए एवं नास्बा (भारत में प्रोमेट्रिक केंद्र)',
+    country: 'Global / USA',
+    establishedYear: 1896,
+    officialUrl: 'https://www.aicpa-cima.com',
+    badgeColor: '#0284c7',
+    tagline: 'Highest US Statutory Accountancy License — Accessible via 8 Prometric Centers in India',
+    hindiTagline: 'शीर्ष यूएस वैधानिक लेखा लाइसेंस — भारत के 8 प्रोमेट्रिक केंद्रों में उपलब्ध',
+    description: 'Premier global accounting license under the CPA Evolution "Core + Discipline" model (3 Core sections: FAR, AUD, REG + 1 chosen Discipline: BAR, ISC, or TCP). Conducted year-round across 8 Indian Prometric cities.',
+    hindiDescription: 'सीपीए इवोल्यूशन "कोर + डिसिप्लिन" मॉडल (FAR, AUD, REG + 1 वैकल्पिक विषय) के अंतर्गत प्रमुख वैश्विक लेखा लाइसेंस, जो भारत के 8 शहरों में आयोजित होता है।',
+    latestNotification: {
+      title: 'CPA Evolution Core + Discipline & 2027 Prometric Platform Transition Notice',
+      hindiTitle: 'सीपीए इवोल्यूशन संरचना एवं 2027 प्रोमेट्रिक प्लेटफॉर्म संक्रमण सूचना',
+      date: '2026-10-15',
+      link: 'https://www.aicpa-cima.com/resources/article/cpa-exam-blueprints',
+      summary: '30-month rolling credit window active across most US State Boards; AICPA announced a temporary Prometric testing blackout from July 1–11, 2027 for modernized platform transition.',
+      hindiSummary: 'अधिकांश अमेरिकी राज्य बोर्डों में 30-माह की क्रेडिट वैधता लागू; प्रोमेट्रिक प्लेटफॉर्म अपडेट हेतु 1–11 जुलाई 2027 तक अस्थायी परीक्षा विराम रहेगा।',
+      schemeVersion: 'CPA Evolution 2024–2027',
+    },
+    currentSchemeYear: 'CPA Evolution (Core + Discipline)',
+    eligibility: {
+      minimumEducation: '120 US semester credit hours to sit for exams; 150 credit hours for licensure (evaluated via NASBA NIES / WES).',
+      hindiMinimumEducation: 'परीक्षा हेतु 120 यूएस क्रेडिट घंटे; लाइसेंस हेतु 150 क्रेडिट घंटे (B.Com + M.Com/CA/MBA या 4-वर्षीय डिग्री)।',
+      streamRequirements: 'Accounting and Business credit distribution specified by chosen US State Board (e.g., Montana, Washington, Guam, Alaska).',
+      provisionalRegistrationPermitted: false,
+      exemptionsAvailable: 'Indian CA / M.Com / MBA qualifications help bridge the 90-to-120/150 credit gap via NIES evaluation.',
+      hindiExemptionsAvailable: 'भारतीय सीए / एम.कॉम / एमबीए क्रेडिट अंतर (120/150 क्रेडिट) को पूरा करने में सहायक हैं।'
+    },
+    attemptsLimit: '30-month rolling window from passing the first section to clear all 4 sections (continuous testing for Core sections).',
+    exemptions: [
+      'No paper exemptions within CPA; Indian CAs must write all 4 sections unless holding specific reciprocal MRA countries (not directly ICAI).',
+      'Indian Chartered Accountants often qualify directly for 150-credit requirement depending on State Board evaluation.'
+    ],
+    feeStructure: {
+      registrationFee: '$225 (NIES Evaluation) + $100–$200 (State Board Application)',
+      examinationFee: '~$355/section + $390 International Testing Fee/section (~$3,000 total for 4 sections)',
+      estimatedPreparationCost: '₹2,80,000 – ₹4,00,000 (Including evaluation, 4 international sections & prep)',
+      currency: 'USD ($)',
+      officialFeeNote: 'International administration fee applies per section for Prometric testing in Ahmedabad, Bangalore, Chennai, Hyderabad, Kolkata, Mumbai, New Delhi, and Trivandrum.',
+      hindiOfficialFeeNote: 'भारत के 8 प्रोमेट्रिक शहरों में परीक्षा देने पर प्रति सेक्शन अंतर्राष्ट्रीय प्रशासनिक शुल्क लागू होता है।'
+    },
+    passingCriteria: 'Minimum scaled score of 75 out of 99 in each of the 4 sections (50% MCQ + 50% Task-Based Simulations).',
+    practicalTraining: {
+      required: true,
+      duration: '1 to 2 Years of Verified Accounting Experience',
+      name: 'Supervised CPA Experience Verification',
+      timing: 'Before applying for active state CPA license.',
+      details: 'Must be signed off by an active US CPA (or verified via NASBA Experience Verification service for international candidates in India).'
+    },
+    membershipRequirements: [
+      'Pass FAR, AUD, REG, and one Discipline (BAR, ISC, or TCP) with score ≥ 75.',
+      'Complete 150 semester credit hours and Ethics exam (where required by State Board).',
+      'Verify 1-2 years qualifying accounting/audit experience.'
+    ],
+    renewalCpeRequirements: {
+      cpeHoursPerYear: '40 CPE hours/year (120 hours per 3-year reporting cycle, including Ethics)',
+      validityYears: '1–3 Years State Board License Cycle',
+      details: 'Continuing Professional Education credits mandatory to keep CPA license active.'
+    },
+    careerOutcomes: [
+      'Big 4 Audit / US GAAP Assurance Manager (Global Delivery Centers in India)',
+      'US Corporate Tax & Cross-Border M&A Specialist',
+      'Controller / VP Finance in US-listed MNCs (SEC Reporting)'
+    ],
+    averageCompletionTime: '12 to 18 Months',
+    globalRecognition: 'Highest accounting credential in North America and across US-headquartered Global Capability Centers (GCCs) in India.',
+    syllabusVersions: ['latest.json', '2026.json'],
+    tags: ['US CPA', 'AICPA', 'US GAAP', 'Prometric India', 'Audit', 'FAR', 'REG'],
+    levels: [
+      {
+        id: 'cpa-core',
+        name: 'CPA Core Sections (3 Mandatory)',
+        hindiName: 'सीपीए कोर सेक्शन (3 अनिवार्य)',
+        examFrequency: 'Continuous testing year-round at 8 Indian Prometric centers',
+        totalPapers: 3,
+        passingRules: 'Scaled score of 75/99 in each section within rolling 30-month window.',
+        papers: [
+          {
+            id: 'cpa-far',
+            paperNumber: 1,
+            code: 'FAR',
+            name: 'Financial Accounting and Reporting (US GAAP & Governmental)',
+            marks: 99,
+            examDurationHours: 4,
+            examMode: 'CBT (Computer Based)',
+            questionPattern: 'Mixed (70% Descriptive + 30% MCQ)',
+            negativeMarking: false,
+            domains: [
+              { id: 'cpa-far-d1', name: 'Financial Reporting & Standard-Setting (ASC / FASB)', topics: [{ id: 'cpa-far-t1', name: 'Balance Sheet, Income Statement, Cash Flows, Leases (ASC 842) & Revenue (ASC 606)', keyConcepts: ['US GAAP vs IFRS', 'Consolidations', 'NFP & Governmental Accounting'] }] }
+            ]
+          },
+          {
+            id: 'cpa-aud',
+            paperNumber: 2,
+            code: 'AUD',
+            name: 'Auditing and Attestation',
+            marks: 99,
+            examDurationHours: 4,
+            examMode: 'CBT (Computer Based)',
+            questionPattern: 'Mixed (70% Descriptive + 30% MCQ)',
+            negativeMarking: false,
+            domains: [
+              { id: 'cpa-aud-d1', name: 'AICPA Ethics, Risk Assessment & PCAOB Audits', topics: [{ id: 'cpa-aud-t1', name: 'Audit Planning, Internal Controls, Sampling & Audit Reports', keyConcepts: ['SOC 1 / SOC 2 reports', 'SSARS / SSAE engagements', 'Independence rules'] }] }
+            ]
+          },
+          {
+            id: 'cpa-reg',
+            paperNumber: 3,
+            code: 'REG',
+            name: 'Taxation and Regulation',
+            marks: 99,
+            examDurationHours: 4,
+            examMode: 'CBT (Computer Based)',
+            questionPattern: 'Mixed (70% Descriptive + 30% MCQ)',
+            negativeMarking: false,
+            domains: [
+              { id: 'cpa-reg-d1', name: 'US Federal Taxation & Business Law', topics: [{ id: 'cpa-reg-t1', name: 'Individual, C-Corp, S-Corp, Partnership Taxation & Circular 230 Ethics', keyConcepts: ['Property transactions', 'Agency & Contracts', 'Bankruptcy'] }] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'cpa-discipline',
+        name: 'CPA Discipline Section (Choose 1 of 3)',
+        hindiName: 'सीपीए विशेषज्ञता सेक्शन (3 में से 1 चुनें)',
+        examFrequency: 'Quarterly testing windows',
+        totalPapers: 1,
+        passingRules: 'Scaled score of 75/99 in chosen Discipline.',
+        papers: [
+          { id: 'cpa-bar', paperNumber: 4, code: 'BAR / ISC / TCP', name: 'Business Analysis & Reporting (BAR) OR Info Systems & Controls (ISC) OR Tax Compliance & Planning (TCP)', marks: 99, examDurationHours: 4, examMode: 'CBT (Computer Based)', questionPattern: 'Mixed (70% Descriptive + 30% MCQ)', negativeMarking: false, domains: [] }
+        ]
+      }
+    ]
+  },
+
+  // 17. CIA - INTERNAL AUDIT (THE IIA)
+  {
+    id: 'cia',
+    acronym: 'CIA',
+    name: 'Certified Internal Auditor (GIAS Aligned)',
+    hindiName: 'सर्टिफाइड इंटरनल ऑडिटर (सीआईए)',
+    category: 'AUDIT',
+    categoryLabel: 'Internal Audit & Governance',
+    hindiCategoryLabel: 'आंतरिक लेखापरीक्षा एवं प्रशासन',
+    institute: 'The Institute of Internal Auditors (IIA Global / IIA India)',
+    hindiInstitute: 'द इंस्टीट्यूट ऑफ इंटरनल ऑडिटर्स (आईआईए)',
+    country: 'Global / USA',
+    establishedYear: 1973,
+    officialUrl: 'https://www.theiia.org/en/certifications/cia/',
+    badgeColor: '#0d9488',
+    tagline: 'Only Globally Recognized Credential Dedicated Exclusively to Internal Auditing & Risk Governance',
+    hindiTagline: 'आंतरिक लेखापरीक्षा, धोखाधड़ी नियंत्रण एवं जोखिम प्रशासन का एकमात्र वैश्विक प्रमाणपत्र',
+    description: 'Premier 3-part credential accredited under the Global Internal Audit Standards (GIAS). Tests internal audit fundamentals, engagement planning & execution, fraud risk, IT governance, and enterprise risk management.',
+    hindiDescription: 'ग्लोबल इंटरनल ऑडिट स्टैंडर्ड्स (GIAS) के अंतर्गत 3-भागों वाली प्रमुख परीक्षा जो आंतरिक नियंत्रण, धोखाधड़ी जोखिम और आईटी प्रशासन का मूल्यांकन करती है।',
+    latestNotification: {
+      title: 'CIA 2025–2026 Syllabus Alignment with Global Internal Audit Standards (GIAS)',
+      hindiTitle: 'ग्लोबल इंटरनल ऑडिट स्टैंडर्ड्स (GIAS) के अनुरूप सीआईए पाठ्यक्रम',
+      date: '2026-09-01',
+      link: 'https://www.theiia.org/en/certifications/cia/cia-exam-syllabus-updates/',
+      summary: 'Updated 3-part syllabus reflects the new Global Internal Audit Standards (Part 1: Internal Audit Fundamentals, Part 2: Internal Audit Engagement, Part 3: Internal Audit Function).',
+      hindiSummary: 'अद्यतन पाठ्यक्रम नए GIAS मानकों (भाग 1: फंडामेंटल्स, भाग 2: एंगेजमेंट, भाग 3: इंटरनल ऑडिट फंक्शन) पर आधारित है।',
+      schemeVersion: 'GIAS Syllabus Active',
+    },
+    currentSchemeYear: 'GIAS-Aligned 3-Part Syllabus',
+    eligibility: {
+      minimumEducation: 'Bachelor\'s degree (or Master\'s, or active CIA Student / CA / ACCA pathway).',
+      hindiMinimumEducation: 'स्नातक डिग्री (या सक्रिय छात्र / सीए / एसीसीए मार्ग)।',
+      streamRequirements: 'Any graduation stream.',
+      provisionalRegistrationPermitted: true,
+      exemptionsAvailable: 'Active US CPA / ICAI CA / ACCA qualified members may apply for the 1-part CIA Challenge Exam when active windows open.',
+      hindiExemptionsAvailable: 'योग्य सीए / एसीसीए / सीपीए सदस्य विशेष चैलेंज एग्जाम विंडो के लिए पात्र हो सकते हैं।'
+    },
+    attemptsLimit: '3-year program window to pass all 3 parts (max 8 attempts per part within eligibility).',
+    exemptions: [
+      'IIA periodically offers the CIA Challenge Exam for qualified CA/CPA/ACCA holders.'
+    ],
+    feeStructure: {
+      registrationFee: 'Application Fee + IIA India Membership (~₹6,500 + GST/year)',
+      examinationFee: '₹66,000 – ₹1,01,000 total (IIA Members); ₹1,48,000+ (Non-Members)',
+      estimatedPreparationCost: '₹95,000 – ₹1,70,000 (Membership + 3 Parts + Review Material)',
+      currency: 'INR (₹) / USD ($)',
+      officialFeeNote: 'Taking IIA India chapter membership significantly reduces per-part exam registration fees.',
+      hindiOfficialFeeNote: 'आईआईए इंडिया सदस्यता लेने पर प्रत्येक भाग की परीक्षा शुल्क में भारी छूट मिलती है।'
+    },
+    passingCriteria: 'Scaled score of 600 out of 750 on each part (MCQ based, no negative marking).',
+    practicalTraining: {
+      required: true,
+      duration: '2 Years Internal Audit / Risk Experience (1 Year with Master\'s)',
+      name: 'Verified Internal Audit Experience',
+      timing: 'Before or after passing all 3 exam parts (within 3-year window).',
+      details: 'Experience in internal auditing, quality assurance, risk management, external audit, or internal controls.'
+    },
+    membershipRequirements: [
+      'Pass CIA Parts 1, 2, and 3.',
+      'Submit character reference and verified internal audit work experience.'
+    ],
+    renewalCpeRequirements: {
+      cpeHoursPerYear: '40 CPE Hours annually (20 hours for non-practicing) including 2 Ethics hours',
+      validityYears: 'Annual CPE attestation',
+      details: 'Required yearly by December 31 via IIA CCMS portal.'
+    },
+    careerOutcomes: [
+      'Chief Audit Executive (CAE) / Head of Internal Audit',
+      'SOX & Internal Financial Controls (IFC) Manager',
+      'Forensic & Fraud Risk Investigator'
+    ],
+    averageCompletionTime: '12 to 18 Months',
+    globalRecognition: 'Globally accepted across Fortune 500 Internal Audit teams, Big 4 Risk Advisory, and listed Indian conglomerates (Sec 138 Companies Act).',
+    syllabusVersions: ['latest.json', '2026.json'],
+    tags: ['Internal Audit', 'IIA', 'GIAS', 'Governance', 'Fraud Risk', 'SOX'],
+    levels: [
+      {
+        id: 'cia-parts',
+        name: 'CIA 3-Part Examination Series',
+        hindiName: 'सीआईए 3-भाग परीक्षा श्रृंखला',
+        examFrequency: 'On-demand year-round at Pearson VUE test centers / online',
+        totalPapers: 3,
+        passingRules: 'Scaled score of 600 / 750 in each part.',
+        papers: [
+          {
+            id: 'cia-p1',
+            paperNumber: 1,
+            code: 'CIA-P1',
+            name: 'Internal Audit Fundamentals (125 MCQs)',
+            marks: 750,
+            examDurationHours: 2.5,
+            examMode: 'CBT (Computer Based)',
+            questionPattern: 'Objective (MCQ)',
+            negativeMarking: false,
+            domains: [
+              { id: 'cia-p1-d1', name: 'Foundations, Ethics, Governance & Fraud Risk', topics: [{ id: 'cia-p1-t1', name: 'GIAS Principles, Independence, COSO Internal Control & Fraud Controls', keyConcepts: ['Charter & Independence (35%)', 'Ethics (20%)', 'Governance & Risk (30%)', 'Fraud (15%)'] }] }
+            ]
+          },
+          {
+            id: 'cia-p2',
+            paperNumber: 2,
+            code: 'CIA-P2',
+            name: 'Internal Audit Engagement (100 MCQs)',
+            marks: 750,
+            examDurationHours: 2,
+            examMode: 'CBT (Computer Based)',
+            questionPattern: 'Objective (MCQ)',
+            negativeMarking: false,
+            domains: [
+              { id: 'cia-p2-d1', name: 'Engagement Planning, Performing & Communicating Results', topics: [{ id: 'cia-p2-t1', name: 'Risk-Based Audit Sampling, Workpapers & Root-Cause Reporting', keyConcepts: ['Audit evidence sufficiency', 'Data analytics in audit', 'Follow-up monitoring'] }] }
+            ]
+          },
+          {
+            id: 'cia-p3',
+            paperNumber: 3,
+            code: 'CIA-P3',
+            name: 'Internal Audit Function (100 MCQs)',
+            marks: 750,
+            examDurationHours: 2,
+            examMode: 'CBT (Computer Based)',
+            questionPattern: 'Objective (MCQ)',
+            negativeMarking: false,
+            domains: [
+              { id: 'cia-p3-d1', name: 'Managing the Audit Function, IT Security & Financial Management', topics: [{ id: 'cia-p3-t1', name: 'QAIP, Cybersecurity Risks, ERP Controls & Financial Acumen', keyConcepts: ['Internal audit strategy', 'Cyber resilience', 'Budgeting'] }] }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  // 18. ACTUARIAL SCIENCE - INSTITUTE OF ACTUARIES OF INDIA (IAI)
+  {
+    id: 'actuarial-iai',
+    acronym: 'FIAI',
+    name: 'Actuarial Science — IAI (ACET to FIAI Fellowship)',
+    hindiName: 'बीमांकिक विज्ञान — आईएआई (ACET से FIAI फेलोशिप)',
+    category: 'ACTUARIAL',
+    categoryLabel: 'Actuarial Science',
+    hindiCategoryLabel: 'बीमांकिक विज्ञान (एक्चुरियल साइंस)',
+    institute: 'Institute of Actuaries of India (IAI)',
+    hindiInstitute: 'इंस्टीट्यूट ऑफ एक्चुअरीज ऑफ इंडिया (आईएआई)',
+    country: 'India',
+    establishedYear: 1944,
+    officialUrl: 'https://www.actuariesindia.org',
+    badgeColor: '#9333ea',
+    tagline: 'Statutory Qualification Under Actuaries Act 2006 for Appointed Actuaries, Risk & Insurance Pricing',
+    hindiTagline: 'बीमांकक अधिनियम 2006 के तहत नियुक्त बीमांकक एवं बीमा मूल्य निर्धारण हेतु सांविधिक योग्यता',
+    description: 'India’s statutory actuarial qualification under the Actuaries Act, 2006. Progresses from ACET entrance (or Direct Entry) through Core Principles (CS, CM, CB), Core Practices (CP), Specialist Principles (SP), and Specialist Advanced (SA) to become an Appointed Actuary (FIAI).',
+    hindiDescription: 'बीमांकक अधिनियम, 2006 के तहत भारत की सांविधिक बीमांकिक योग्यता। ACET प्रवेश से शुरू होकर कोर प्रिंसिपल्स, कोर प्रैक्टिसेज और स्पेशलिस्ट स्तरों द्वारा FIAI फेलोशिप प्राप्त होती है।',
+    latestNotification: {
+      title: 'IAI Examination Sessions & ACET Registration Guidelines (2026–2027)',
+      hindiTitle: 'आईएआई परीक्षा सत्र एवं ACET पंजीकरण दिशा-निर्देश (2026–2027)',
+      date: '2026-11-10',
+      link: 'https://www.actuariesindia.org/acet-overview',
+      summary: 'ACET entrance and main IAI exams (CS1, CS2, CM1, CM2, CB, CP, SP, SA) held twice yearly with R-programming/Excel modeling practicals.',
+      hindiSummary: 'ACET प्रवेश एवं मुख्य आईएआई परीक्षाएं वर्ष में दो बार आर-प्रोग्रामिंग और एक्सेल मॉडलिंग प्रैक्टिकल के साथ आयोजित की जाती हैं।',
+      schemeVersion: 'IAI Curriculum (IFoA Aligned)',
+    },
+    currentSchemeYear: 'Current IAI Curriculum',
+    eligibility: {
+      minimumEducation: '10+2 (Class 12) passed to appear for ACET entrance; Direct student membership available for CA/CS/CMA/IFoA qualifiers or ≥60% Math/Stats graduates.',
+      hindiMinimumEducation: 'ACET के लिए 10+2 उत्तीर्ण; सीए/सीएस/सीएमए या गणित/सांख्यिकी स्नातकों के लिए सीधी सदस्यता उपलब्ध।',
+      streamRequirements: 'Strong Mathematics and Statistics aptitude required.',
+      provisionalRegistrationPermitted: true,
+      exemptionsAvailable: 'Mutual recognition / exemptions available with Institute and Faculty of Actuaries (IFoA, UK), SOA, and CAS.',
+      hindiExemptionsAvailable: 'आईएफओए (यूके), एसओए और सीएएस के साथ पारस्परिक विषय छूट उपलब्ध।'
+    },
+    attemptsLimit: 'No maximum attempt limit; continuous biannual exam windows.',
+    exemptions: [
+      'Direct admission without ACET for Fellows/Members of ICAI, ICSI, ICMAI, MBA Finance, and Mathematics/Statistics honors graduates meeting cutoffs.',
+      'Subject exemptions via IFoA (UK) passes and recognized university M.Sc Actuarial programs.'
+    ],
+    feeStructure: {
+      registrationFee: '₹3,000 (ACET) + ₹4,000 (Student Membership Admission)',
+      examinationFee: '₹3,500 – ₹7,500 per paper depending on stage',
+      estimatedPreparationCost: '₹80,000 – ₹2,00,000 across all 13 papers',
+      currency: 'INR (₹)',
+      officialFeeNote: 'Directly payable on the official IAI Member Portal.',
+      hindiOfficialFeeNote: 'सीधे आईएआई सदस्य पोर्टल पर देय।'
+    },
+    passingCriteria: '50% in ACET; paper-wise variable pass mark (~55%–62%) across CS, CM, CB, CP, SP, SA.',
+    practicalTraining: {
+      required: true,
+      duration: '3 Years Work-Based Experience (WBE)',
+      name: 'Actuarial Work-Based Experience & India Fellowship Seminar',
+      timing: 'Accrued under a qualified Actuary mentor before FIAI Fellowship.',
+      details: 'Experience in life/general/health insurance reserving, pricing, asset-liability management (ALM), or pension valuation.'
+    },
+    membershipRequirements: [
+      'Clear 7 Core Principles + 3 Core Practices -> Eligible for Associate (AIAI).',
+      'Clear 2 Specialist Principles (SP) + 1 Specialist Advanced (SA) + 3 Years WBE + India Fellowship Seminar -> Fellow (FIAI).'
+    ],
+    renewalCpeRequirements: {
+      cpeHoursPerYear: '20 CPD Hours annually for Fellows/Associates (minimum 10 technical)',
+      validityYears: 'Annual membership & Certificate of Practice renewal',
+      details: 'Mandatory compliance with IAI Actuarial Practice Standards (APS) and CPD norms.'
+    },
+    careerOutcomes: [
+      'Appointed Actuary for IRDAI-Regulated Life, Health, and General Insurers',
+      'Chief Risk Officer / Chief Actuary in Reinsurance & Consulting',
+      'Quantitative Risk & Pension Valuation Partner'
+    ],
+    averageCompletionTime: '4 to 6 Years',
+    globalRecognition: 'Full Member Association of the International Actuarial Association (IAA) with IFoA (UK) & Society of Actuaries reciprocity.',
+    syllabusVersions: ['latest.json', '2026.json'],
+    tags: ['Actuarial', 'IAI', 'ACET', 'FIAI', 'Insurance Math', 'IRDAI'],
+    levels: [
+      {
+        id: 'iai-acet',
+        name: 'Stage 0: ACET Entrance Exam',
+        hindiName: 'चरण 0: ACET प्रवेश परीक्षा',
+        examFrequency: 'Twice a year (June & December)',
+        totalPapers: 1,
+        passingRules: '50% aggregate across 70 MCQs (100 Marks), no negative marking.',
+        papers: [
+          {
+            id: 'iai-acet-p1',
+            paperNumber: 1,
+            code: 'ACET',
+            name: 'Actuarial Common Entrance Test (Math 30, Stats 30, DI 15, Eng 15, LR 10)',
+            marks: 100,
+            examDurationHours: 3,
+            examMode: 'Online Proctored',
+            questionPattern: 'Objective (MCQ)',
+            negativeMarking: false,
+            domains: [
+              { id: 'iai-acet-d1', name: 'Mathematics, Probability & Statistics', topics: [{ id: 'iai-acet-t1', name: 'Calculus, Matrices, Probability Distributions & Permutations', keyConcepts: ['Integration', 'Bayes theorem', 'Normal & Binomial distributions'] }] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'iai-core-principles',
+        name: 'Stage 1: Core Principles (7 Papers: CS1, CS2, CM1, CM2, CB1, CB2, CB3)',
+        hindiName: 'चरण 1: कोर प्रिंसिपल्स (7 पेपर)',
+        examFrequency: 'Twice a year (May/June & Nov/Dec)',
+        totalPapers: 7,
+        passingRules: 'Pass both Paper A (Theory) and Paper B (R / Excel Practical) combined.',
+        papers: [
+          { id: 'iai-cs1', paperNumber: 1, code: 'CS1', name: 'Actuarial Statistics (Theory + R Programming)', marks: 100, examDurationHours: 3, examMode: 'CBT (Computer Based)', questionPattern: 'Mixed (70% Descriptive + 30% MCQ)', negativeMarking: false, domains: [] },
+          { id: 'iai-cs2', paperNumber: 2, code: 'CS2', name: 'Risk Modelling and Survival Analysis (Theory + R)', marks: 100, examDurationHours: 3, examMode: 'CBT (Computer Based)', questionPattern: 'Mixed (70% Descriptive + 30% MCQ)', negativeMarking: false, domains: [] },
+          { id: 'iai-cm1', paperNumber: 3, code: 'CM1', name: 'Actuarial Mathematics (Life Contingencies + Excel)', marks: 100, examDurationHours: 3, examMode: 'CBT (Computer Based)', questionPattern: 'Mixed (70% Descriptive + 30% MCQ)', negativeMarking: false, domains: [] },
+          { id: 'iai-cm2', paperNumber: 4, code: 'CM2', name: 'Financial Engineering and Loss Reserving (+ Excel)', marks: 100, examDurationHours: 3, examMode: 'CBT (Computer Based)', questionPattern: 'Mixed (70% Descriptive + 30% MCQ)', negativeMarking: false, domains: [] }
+        ]
+      },
+      {
+        id: 'iai-practices-fellowship',
+        name: 'Stages 2–4: Core Practices (CP1–3) + Specialist (SP & SA) for FIAI',
+        hindiName: 'चरण 2–4: कोर प्रैक्टिस, स्पेशलिस्ट प्रिंसिपल्स एवं एडवांस्ड (FIAI)',
+        examFrequency: 'Twice a year',
+        totalPapers: 6,
+        passingRules: 'Clear CP1–CP3, 2 Specialist Principles (SP), and 1 Specialist Advanced (SA).',
+        papers: [
+          { id: 'iai-cp1', paperNumber: 1, code: 'CP1', name: 'Actuarial Practice (Comprehensive Risk & Governance)', marks: 100, examDurationHours: 3.25, examMode: 'CBT (Computer Based)', questionPattern: 'Case Study Based', negativeMarking: false, domains: [] },
+          { id: 'iai-sa', paperNumber: 2, code: 'SP / SA', name: 'Specialist Tracks (Life / Health / General Insurance / Finance)', marks: 100, examDurationHours: 3.25, examMode: 'CBT (Computer Based)', questionPattern: 'Case Study Based', negativeMarking: false, domains: [] }
+        ]
+      }
+    ]
+  },
+
+  // 19. INSURANCE - INSURANCE INSTITUTE OF INDIA (III) & IRDAI IC-38
+  {
+    id: 'insurance-iii',
+    acronym: 'III / IC-38',
+    name: 'Insurance Qualifications — III (Licentiate, Associate, Fellow) & IRDAI IC-38',
+    hindiName: 'बीमा योग्यता — भारतीय बीमा संस्थान (III) एवं IRDAI IC-38',
+    category: 'INSURANCE',
+    categoryLabel: 'Insurance & Underwriting',
+    hindiCategoryLabel: 'बीमा एवं अंडरराइटिंग',
+    institute: 'Insurance Institute of India (III) & IRDAI',
+    hindiInstitute: 'भारतीय बीमा संस्थान (III) एवं इरडाई (IRDAI)',
+    country: 'India',
+    establishedYear: 1955,
+    officialUrl: 'https://www.insuranceinstituteofindia.com',
+    badgeColor: '#059669',
+    tagline: 'Statutory Insurance Agent Licensing (IC-38) & 3-Tier Professional Underwriting Qualifications',
+    hindiTagline: 'सांविधिक बीमा एजेंट लाइसेंसिंग (IC-38) एवं त्रि-स्तरीय पेशेवर बीमा योग्यता',
+    description: 'Covers both mandatory IRDAI regulatory licensing (IC-38 Pre-Recruitment Agent Exam) and the 3 professional qualification tiers offered by Insurance Institute of India: Licentiate (LIII), Associateship (AIII), and Fellowship (FIII) across Life, General, and Health Insurance.',
+    hindiDescription: 'इरडाई के अनिवार्य एजेंट लाइसेंसिंग टेस्ट (IC-38) के साथ-साथ भारतीय बीमा संस्थान की लाइसेंसिएट (LIII), एसोसिएटशिप (AIII) और फेलोशिप (FIII) योग्यताओं को कवर करता है।',
+    latestNotification: {
+      title: 'III Quarterly Examination Sessions 2026–2027 & IRDAI Bima Sugam Transition',
+      hindiTitle: 'आईआईआई त्रैमासिक परीक्षा सत्र 2026–2027 एवं इरडाई नियामक अपडेट',
+      date: '2026-11-20',
+      link: 'https://www.insuranceinstituteofindia.com/web/guest/examination-schedule',
+      summary: 'III conducts Licentiate/Associate/Fellowship exams quarterly (March, June, Sept, Dec); Dec 2026 session scheduled Dec 5–13, 2026. GST 2.0 exempted individual life & health insurance premiums from GST.',
+      hindiSummary: 'आईआईआई की परीक्षाएं वर्ष में चार बार (मार्च, जून, सितंबर, दिसंबर) होती हैं। जीएसटी 2.0 के तहत व्यक्तिगत जीवन और स्वास्थ्य बीमा प्रीमियम पर जीएसटी शून्य कर दिया गया है।',
+      schemeVersion: 'III Credit System Active',
+    },
+    currentSchemeYear: 'Credit-Based System (LIII → AIII → FIII)',
+    eligibility: {
+      minimumEducation: '10th/12th Pass for IRDAI IC-38 Agent Licensing; 10+2 or Graduation for III Licentiate/Associate/Fellow.',
+      hindiMinimumEducation: 'IC-38 हेतु 10वीं/12वीं उत्तीर्ण; III लाइसेंसिएट/एसोसिएट हेतु 10+2 या स्नातक।',
+      streamRequirements: 'Open to all streams; essential for PSU & private insurance employees (LIC, GIC, New India, HDFC Ergo, etc.).',
+      provisionalRegistrationPermitted: true,
+      exemptionsAvailable: 'Qualified CA/CS/CMA/MBA/Actuaries receive credit exemptions toward Associateship.',
+      hindiExemptionsAvailable: 'सीए/सीएस/सीएमए/एमबीए धारकों को एसोसिएटशिप क्रेडिट में छूट मिलती है।'
+    },
+    attemptsLimit: 'No maximum attempts; 4 exam cycles per year (Mar, Jun, Sep, Dec).',
+    exemptions: [
+      'CA/CMA/CS/Law graduates eligible for up to 60 exemption credits under III Associateship norms.'
+    ],
+    feeStructure: {
+      registrationFee: '₹500 (III Membership)',
+      examinationFee: '₹400 (IC-38) / ₹500–₹750 per paper (LIII/AIII/FIII)',
+      estimatedPreparationCost: '₹2,500 – ₹15,000',
+      currency: 'INR (₹)',
+      officialFeeNote: 'Lowest-cost statutory insurance qualifications in India, payable via III portal / NSEIT for IC-38.',
+      hindiOfficialFeeNote: 'भारतीय बीमा संस्थान पोर्टल पर सीधे देय।'
+    },
+    passingCriteria: 'IC-38: 17/50 marks (34%, 60 mins, no negative marking); III Professional Papers: 60% marks (60/100 MCQs).',
+    practicalTraining: {
+      required: false,
+      duration: '15 Hours IRDAI Online Pre-Licensing Training (for IC-38 Agent Exam)',
+      name: 'IRDAI Regulatory Training',
+      timing: 'Prior to booking IC-38 licensing test.',
+      details: 'Mandatory regulatory training on insurance principles, KYC/AML, policy servicing, and policyholder protection.'
+    },
+    membershipRequirements: [
+      'Licentiate (LIII): Compulsory IC-01, IC-02/11 + 60 total credits.',
+      'Associate (AIII): Earn 250 cumulative credits across specialized Life/Non-Life/Health papers.',
+      'Fellow (FIII): Earn 490 cumulative credits including advanced underwriting and risk papers.'
+    ],
+    renewalCpeRequirements: {
+      cpeHoursPerYear: 'IRDAI Agent Renewal every 3 years (with mandatory training hours); III Life membership',
+      validityYears: '3 Years (Agent License)',
+      details: 'Brokers & Surveyors undergo periodic IRDAI Continuing Professional Education renewal.'
+    },
+    careerOutcomes: [
+      'Underwriting Officer / Claims Manager in PSU & Private Insurers (LIC, GIC Re, ICICI Lombard)',
+      'Licensed Insurance Broker / Principal Officer (IRDAI Regulated)',
+      'Health & Bancassurance Product Specialist'
+    ],
+    averageCompletionTime: '1 Week (IC-38) to 2 Years (FIII)',
+    globalRecognition: 'Reciprocity credits with Chartered Insurance Institute (CII, UK) and ANZIIF.',
+    syllabusVersions: ['latest.json', '2026.json'],
+    tags: ['Insurance', 'IRDAI', 'IC-38', 'III', 'Licentiate', 'Fellowship', 'Underwriting'],
+    levels: [
+      {
+        id: 'iii-ic38',
+        name: 'Regulatory Licensing: IRDAI IC-38 Agent Exam',
+        hindiName: 'नियामक लाइसेंसिंग: IRDAI IC-38 एजेंट परीक्षा',
+        examFrequency: 'Continuous weekly slots at NSEIT / online',
+        totalPapers: 1,
+        passingRules: '17 out of 50 marks (no negative marking).',
+        papers: [
+          {
+            id: 'iii-ic38-p1',
+            paperNumber: 1,
+            code: 'IC-38',
+            name: 'IRDAI Insurance Agents Licensing Examination (Life / Non-Life / Health)',
+            marks: 50,
+            examDurationHours: 1,
+            examMode: 'CBT (Computer Based)',
+            questionPattern: 'Objective (MCQ)',
+            negativeMarking: false,
+            domains: [
+              { id: 'ic38-d1', name: 'Insurance Principles, Policyholder Protection & Claims', topics: [{ id: 'ic38-t1', name: 'Utmost Good Faith, Insurable Interest, Indemnity & Ombudsman Rules', keyConcepts: ['Free-look period (15/30 days)', 'Nomination Sec 39', 'Assignment Sec 38'] }] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'iii-licentiate-assoc',
+        name: 'Professional Qualification: Licentiate, Associateship & Fellowship',
+        hindiName: 'व्यावसायिक योग्यता: लाइसेंसिएट, एसोसिएटशिप एवं फेलोशिप',
+        examFrequency: 'Quarterly: March, June, September, December',
+        totalPapers: 4,
+        passingRules: '60% marks per paper (100 MCQs, 2 hours).',
+        papers: [
+          { id: 'iii-ic01', paperNumber: 1, code: 'IC-01', name: 'Principles of Insurance (Compulsory Licentiate)', marks: 100, examDurationHours: 2, examMode: 'CBT (Computer Based)', questionPattern: 'Objective (MCQ)', negativeMarking: false, domains: [] },
+          { id: 'iii-ic02', paperNumber: 2, code: 'IC-02 / IC-11', name: 'Practice of Life Insurance OR Practice of General Insurance', marks: 100, examDurationHours: 2, examMode: 'CBT (Computer Based)', questionPattern: 'Objective (MCQ)', negativeMarking: false, domains: [] },
+          { id: 'iii-ic27', paperNumber: 3, code: 'IC-27', name: 'Health Insurance (Specialist Elective)', marks: 100, examDurationHours: 2, examMode: 'CBT (Computer Based)', questionPattern: 'Objective (MCQ)', negativeMarking: false, domains: [] },
+          { id: 'iii-ic90', paperNumber: 4, code: 'IC-85 / IC-90', name: 'Reinsurance & Human Resource Management in Insurance (Fellowship Tier)', marks: 100, examDurationHours: 2, examMode: 'CBT (Computer Based)', questionPattern: 'Objective (MCQ)', negativeMarking: false, domains: [] }
+        ]
+      }
+    ]
+  },
+
+  // 20. CISSP - ISC2
+  {
+    id: 'cissp',
+    acronym: 'CISSP',
+    name: 'Certified Information Systems Security Professional (ISC2)',
+    hindiName: 'सर्टिफाइड इन्फॉर्मेशन सिस्टम्स सिक्योरिटी प्रोफेशनल (CISSP)',
+    category: 'CYBERSECURITY',
+    categoryLabel: 'Enterprise Cybersecurity Leadership',
+    hindiCategoryLabel: 'एंटरप्राइज साइबर सुरक्षा नेतृत्व',
+    institute: 'ISC2 (International Information System Security Certification Consortium)',
+    hindiInstitute: 'आईएससी2 (ISC2)',
+    country: 'Global / USA',
+    establishedYear: 1994,
+    officialUrl: 'https://www.isc2.org/certifications/cissp',
+    badgeColor: '#be123c',
+    tagline: 'Premier Vendor-Neutral CISO Credential Across 8 Enterprise Security Domains',
+    hindiTagline: '8 एंटरप्राइज सुरक्षा डोमेन में शीर्ष सीआईएसओ (CISO) क्रेडेंशियल',
+    description: 'Globally recognized gold-standard credential for information security architects, directors, and CISOs. Exam uses Computerized Adaptive Testing (CAT) covering 8 CBK domains.',
+    hindiDescription: 'सूचना सुरक्षा आर्किटेक्ट्स और सीआईएसओ के लिए वैश्विक स्तर पर मान्यता प्राप्त सर्वोच्च प्रमाणपत्र, जिसमें 8 मुख्य सुरक्षा डोमेन शामिल हैं।',
+    latestNotification: {
+      title: 'ISC2 CISSP Current 8-Domain CBK & 3-Hour Adaptive Exam Format',
+      hindiTitle: 'आईएससी2 सीआईएसएसपी वर्तमान 8-डोमेन CBK एवं अनुकूली परीक्षा प्रारूप',
+      date: '2026-08-01',
+      link: 'https://www.isc2.org/certifications/cissp',
+      summary: 'CISSP English CAT format administers 100–150 adaptive questions in 3 hours with updated focus on Zero Trust, Cloud, AI security risks, and NIST CSF 2.0.',
+      hindiSummary: '3 घंटे की अनुकूली परीक्षा में 100–150 प्रश्न पूछे जाते हैं जिनमें जीरो ट्रस्ट, क्लाउड और एआई सुरक्षा जोखिमों पर विशेष ध्यान दिया जाता है।',
+      schemeVersion: '2024–2026 CBK Active',
+    },
+    currentSchemeYear: 'Current 8-Domain CBK',
+    eligibility: {
+      minimumEducation: 'Minimum 5 years of cumulative, paid, full-time work experience in 2 or more of the 8 CISSP CBK domains (4 years with relevant degree or approved credential like Security+/CISA).',
+      hindiMinimumEducation: '8 डोमेन में से कम से कम 2 में 5 वर्ष का पूर्णकालिक कार्य अनुभव (संबंधित डिग्री के साथ 4 वर्ष)।',
+      streamRequirements: 'If lacking 5-year experience, candidates can still pass the exam to become an "Associate of ISC2" while accruing experience.',
+      provisionalRegistrationPermitted: true,
+      exemptionsAvailable: '1-year experience waiver for 4-year college degree or Security+ / CISA credential.',
+      hindiExemptionsAvailable: '4-वर्षीय डिग्री या सिक्योरिटी+ / सीआईएसए प्रमाणपत्र पर 1 वर्ष की अनुभव छूट।'
+    },
+    attemptsLimit: 'Up to 4 attempts per 12-month period with graded waiting periods.',
+    exemptions: ['1-year work experience waiver with approved degree or certification.'],
+    feeStructure: {
+      registrationFee: '$749 USD (~₹63,000 + GST)',
+      examinationFee: 'Included in $749 voucher',
+      estimatedPreparationCost: '₹75,000 – ₹1,15,000',
+      currency: 'USD ($)',
+      officialFeeNote: 'Bookable at Pearson VUE test centers across India.',
+      hindiOfficialFeeNote: 'भारत भर के पियर्सन व्यू (Pearson VUE) केंद्रों पर उपलब्ध।'
+    },
+    passingCriteria: 'Scaled score of 700 out of 1000.',
+    practicalTraining: {
+      required: true,
+      duration: '5 Years Paid Security Work Experience',
+      name: 'ISC2 Endorsement Process',
+      timing: 'Within 9 months of passing exam (or become Associate of ISC2).',
+      details: 'Endorsed by an active ISC2 certified professional in good standing.'
+    },
+    membershipRequirements: [
+      'Pass CISSP CAT examination.',
+      'Submit endorsement verifying 5 years experience.',
+      'Commit to ISC2 Code of Ethics.'
+    ],
+    renewalCpeRequirements: {
+      cpeHoursPerYear: '120 CPE credits over 3-year cycle (recommended 40/year) + $135 USD AMF/year',
+      validityYears: '3 Years Recertification Cycle',
+      renewalFee: '$135 USD Annual Maintenance Fee (AMF)',
+      details: 'Earned via security training, webinars, publications, and volunteering.'
+    },
+    careerOutcomes: [
+      'Chief Information Security Officer (CISO)',
+      'Enterprise Security Architect',
+      'Director of Information Security / Cyber Risk Advisory Partner'
+    ],
+    averageCompletionTime: '4 to 8 Months (Study) + 5 Years Experience',
+    globalRecognition: 'ANSI/ISO/IEC 17024 accredited and globally mandated across defense, BFSI, and SaaS governance.',
+    syllabusVersions: ['latest.json', '2026.json'],
+    tags: ['CISSP', 'ISC2', 'CISO', 'Cybersecurity', 'Zero Trust', 'Security Architecture'],
+    levels: [
+      {
+        id: 'cissp-cat',
+        name: 'CISSP CAT Examination (8 CBK Domains)',
+        hindiName: 'सीआईएसएसपी CAT परीक्षा (8 CBK डोमेन)',
+        examFrequency: 'Continuous testing at Pearson VUE',
+        totalPapers: 1,
+        passingRules: '700 / 1000 scaled score across 100–150 adaptive questions.',
+        papers: [
+          {
+            id: 'cissp-exam',
+            paperNumber: 1,
+            code: 'CISSP',
+            name: 'CISSP Computerized Adaptive Test (CAT)',
+            marks: 1000,
+            examDurationHours: 3,
+            examMode: 'CBT (Computer Based)',
+            questionPattern: 'Objective (MCQ)',
+            negativeMarking: false,
+            domains: [
+              { id: 'cissp-d1', name: 'Security & Risk Management (16%) & Asset Security (10%)', topics: [{ id: 'cissp-t1', name: 'CIA Triad, Legal/Compliance, Business Continuity & Data Lifecycle', keyConcepts: ['Risk appetite', 'GDPR / DPDP Act India', 'Data classification'] }] },
+              { id: 'cissp-d2', name: 'Security Architecture, Network & IAM (39% combined)', topics: [{ id: 'cissp-t2', name: 'Cryptography, Zero Trust Networks & Federated Identity', keyConcepts: ['Bell-LaPadula / Biba models', 'TLS/IPsec', 'OAuth2 / SAML'] }] },
+              { id: 'cissp-d3', name: 'Security Assessment, Operations & SDLC (35% combined)', topics: [{ id: 'cissp-t3', name: 'Pen-testing, SOC Incident Response & DevSecOps Security', keyConcepts: ['SOAR / SIEM', 'Disaster recovery tests', 'OWASP Top 10'] }] }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  // 21. SHRM-CP - HUMAN RESOURCES
+  {
+    id: 'shrm-cp',
+    acronym: 'SHRM-CP',
+    name: 'SHRM Certified Professional (Human Resources)',
+    hindiName: 'एसएचआरएम सर्टिफाइड प्रोफेशनल (मानव संसाधन)',
+    category: 'HUMAN_RESOURCES',
+    categoryLabel: 'Human Resources & People Strategy',
+    hindiCategoryLabel: 'मानव संसाधन एवं पीपल स्ट्रैटेजी',
+    institute: 'SHRM (Society for Human Resource Management)',
+    hindiInstitute: 'एसएचआरएम (SHRM)',
+    country: 'Global / USA',
+    establishedYear: 2015,
+    officialUrl: 'https://www.shrm.org/credentials/certification/shrm-cp',
+    badgeColor: '#ea580c',
+    tagline: 'Competency-Based Global HR Credential Built on the SHRM BASK Framework',
+    hindiTagline: 'SHRM BASK फ्रेमवर्क पर आधारित वैश्विक मानव संसाधन क्रेडेंशियल',
+    description: 'Premier behavioral and technical HR credential validating operational HR expertise across People, Organization, and Workplace domains under the SHRM Body of Applied Skills and Knowledge (BASK). Separate from academic MBA-HR degrees or PSU HR recruitment exams.',
+    hindiDescription: 'पीपल, ऑर्गेनाइजेशन और वर्कप्लेस डोमेन में परिचालन एचआर विशेषज्ञता को प्रमाणित करने वाला प्रमुख वैश्विक क्रेडेंशियल।',
+    latestNotification: {
+      title: 'SHRM-CP Testing Windows 2026–2027 (Winter & Summer Cycles)',
+      hindiTitle: 'एसएचआरएम-सीपी परीक्षा विंडो 2026–2027 (शीतकालीन एवं ग्रीष्मकालीन सत्र)',
+      date: '2026-11-15',
+      link: 'https://www.shrm.org/credentials/certification/exam-windows',
+      summary: 'Winter testing window runs Dec 1, 2026 – Feb 15, 2027 via Prometric centers and remote proctoring. No prerequisite degree/HR-title hurdle required for SHRM-CP.',
+      hindiSummary: 'शीतकालीन परीक्षा विंडो 1 दिसंबर 2026 से 15 फरवरी 2027 तक खुली है। परीक्षा में शामिल होने के लिए किसी विशिष्ट पूर्व-शर्त डिग्री की बाध्यता नहीं है।',
+      schemeVersion: 'SHRM BASK Active',
+    },
+    currentSchemeYear: 'SHRM BASK Framework',
+    eligibility: {
+      minimumEducation: 'No formal HR degree or HR job-title required for SHRM-CP; open to HR practitioners, students, and career switchers.',
+      hindiMinimumEducation: 'SHRM-CP के लिए किसी औपचारिक एचआर डिग्री या पदनाम की बाध्यता नहीं; छात्र एवं पेशेवर दोनों पात्र।',
+      streamRequirements: 'SHRM-SCP (Senior tier) requires 3–7 years strategic HR leadership experience.',
+      provisionalRegistrationPermitted: true,
+      exemptionsAvailable: 'None.',
+      hindiExemptionsAvailable: 'कोई नहीं।'
+    },
+    attemptsLimit: 'Retake permitted in subsequent testing windows.',
+    exemptions: ['None.'],
+    feeStructure: {
+      registrationFee: '$399 USD (SHRM Member) / $499 USD (Non-Member) Standard',
+      examinationFee: 'Included in registration (Early bird ~$350 Member / ~$450 Non-Member)',
+      estimatedPreparationCost: '₹45,000 – ₹90,000',
+      currency: 'USD ($)',
+      officialFeeNote: 'Administered in India at Prometric centers or live remote proctoring.',
+      hindiOfficialFeeNote: 'भारत में प्रोमेट्रिक केंद्रों या रिमोट प्रॉक्टरिंग द्वारा आयोजित।'
+    },
+    passingCriteria: 'Scaled score of 200 out of 240 across 134 knowledge & situational judgment questions.',
+    practicalTraining: {
+      required: false,
+      duration: 'Recommended 1–3 Years Operational HR Experience',
+      name: 'Workplace HR Practice',
+      timing: 'Optional pre-exam recommendation',
+      details: 'Talent acquisition, employee relations, Indian labour compliance integration, total rewards, and L&D.'
+    },
+    membershipRequirements: [
+      'Pass SHRM-CP 134-question examination.'
+    ],
+    renewalCpeRequirements: {
+      cpeHoursPerYear: '60 Professional Development Credits (PDCs) every 3 years',
+      validityYears: '3 Years Recertification Cycle',
+      details: 'Recertify via PDCs across Advance Education, Advance Organization, and Advance Profession.'
+    },
+    careerOutcomes: [
+      'HR Business Partner (HRBP) / People Operations Lead',
+      'Talent Acquisition & Total Rewards Specialist',
+      'Employee Relations & Labour Compliance Manager'
+    ],
+    averageCompletionTime: '3 to 5 Months',
+    globalRecognition: 'Widely recognized across MNC Global Capability Centers (GCCs), IT/ITES, and Fortune 500 HR teams in India.',
+    syllabusVersions: ['latest.json', '2026.json'],
+    tags: ['HR', 'SHRM', 'SHRM-CP', 'People Operations', 'BASK', 'Labour Relations'],
+    levels: [
+      {
+        id: 'shrm-cp-exam-level',
+        name: 'SHRM-CP Examination (SHRM BASK)',
+        hindiName: 'एसएचआरएम-सीपी परीक्षा (SHRM BASK)',
+        examFrequency: 'Biannual Windows: Dec–Feb & May–Jul',
+        totalPapers: 1,
+        passingRules: 'Scaled score of 200 (scale 120–240) across 134 items in 3h 40m.',
+        papers: [
+          {
+            id: 'shrm-cp-p1',
+            paperNumber: 1,
+            code: 'SHRM-CP',
+            name: 'SHRM-CP Knowledge & Situational Judgment Examination',
+            marks: 240,
+            examDurationHours: 3.67,
+            examMode: 'CBT (Computer Based)',
+            questionPattern: 'Objective (MCQ)',
+            negativeMarking: false,
+            domains: [
+              { id: 'shrm-d1', name: 'Behavioral Competencies (Leadership, Ethical Practice, DEI, Business Acumen)', topics: [{ id: 'shrm-t1', name: 'Situational Judgment Items in Workplace Policy & Change Management', keyConcepts: ['Ethical decision-making', 'Stakeholder alignment', 'Psychological safety'] }] },
+              { id: 'shrm-d2', name: 'Technical HR Knowledge: People, Organization & Workplace', topics: [{ id: 'shrm-t2', name: 'Talent Acquisition, Total Rewards, HR Strategy, Risk & Global Context', keyConcepts: ['Compensation structures', 'L&D ROI', 'Workforce planning', 'Workplace compliance'] }] }
             ]
           }
         ]

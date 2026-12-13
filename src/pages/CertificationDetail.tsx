@@ -1,20 +1,14 @@
 import React, { useState } from 'react';
 import { 
   Award, 
-  BookOpen, 
   HelpCircle, 
   Clock, 
-  Calendar, 
   ExternalLink, 
   CheckCircle2, 
-  AlertCircle, 
   FileText, 
-  ChevronRight, 
-  ShieldCheck, 
   DollarSign, 
   GraduationCap, 
   Briefcase, 
-  Layers, 
   Building2, 
   Sparkles 
 } from 'lucide-react';
@@ -32,7 +26,7 @@ export const CertificationDetail: React.FC<CertificationDetailProps> = ({
   certificationId, 
   onNavigate 
 }) => {
-  const { isHindi, t } = useLanguage();
+  const { isHindi } = useLanguage();
   const [activeTab, setActiveTab] = useState<string>('overview');
 
   const cert = certificationsData.find(c => c.id === certificationId) || certificationsData[0];
@@ -513,6 +507,32 @@ export const CertificationDetail: React.FC<CertificationDetailProps> = ({
             </h3>
           </div>
 
+          {relatedBooks.length === 0 ? (
+            <div className="p-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-center space-y-3">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                {isHindi
+                  ? `${cert.name} के लिए आधिकारिक संसाधन संस्थान पोर्टल पर उपलब्ध हैं।`
+                  : `Official study curriculum and guides for ${cert.name} are hosted on the official portal.`}
+              </p>
+              <div className="flex flex-wrap justify-center gap-3 text-xs">
+                <a
+                  href={cert.officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 bg-blue-600 text-white font-bold rounded-xl inline-flex items-center gap-1.5"
+                >
+                  <span>{isHindi ? 'आधिकारिक पोर्टल खोलें' : 'Open Official Portal'}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <button
+                  onClick={() => onNavigate('books_library')}
+                  className="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold rounded-xl"
+                >
+                  {isHindi ? 'संपूर्ण पुस्तक लाइब्रेरी देखें' : 'Browse Full Book Library'}
+                </button>
+              </div>
+            </div>
+          ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {relatedBooks.map(book => (
               <div
@@ -562,6 +582,7 @@ export const CertificationDetail: React.FC<CertificationDetailProps> = ({
               </div>
             ))}
           </div>
+          )}
         </div>
       )}
     </div>

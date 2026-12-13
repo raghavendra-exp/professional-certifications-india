@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, ExternalLink, Search, Filter, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { BookOpen, ExternalLink, Search } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { booksData } from '../data/books';
 import { certificationsData } from '../data/certifications';

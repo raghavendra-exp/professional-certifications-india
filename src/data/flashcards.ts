@@ -29,13 +29,24 @@ export const flashcardsData: Flashcard[] = [
   {
     id: 'fc-3',
     category: 'Taxation & GST',
-    title: 'Section 115BAC Default Tax Slabs (AY 2025-26 & 2026-27)',
-    hindiTitle: 'धारा 115BAC डिफ़ॉल्ट कर स्लैब (AY 2025-26 एवं 2026-27)',
-    front: 'What are the income tax slab rates under the Default New Tax Regime under Section 115BAC?',
-    hindiFront: 'धारा 115BAC के तहत डिफ़ॉल्ट नई कर व्यवस्था में आयकर स्लैब दरें क्या हैं?',
-    back: '• Up to ₹3,00,000: Nil\n• ₹3,00,001 to ₹7,00,000: 5%\n• ₹7,00,001 to ₹10,00,000: 10%\n• ₹10,00,001 to ₹12,00,000: 15%\n• ₹12,00,001 to ₹15,00,000: 20%\n• Above ₹15,00,000: 30%\n\nNote: Standard deduction for salaried employees is ₹75,000. Full rebate under Sec 87A up to ₹7,00,000 taxable income.',
-    hindiBack: '• ₹3,00,000 तक: शून्य (Nil)\n• ₹3,00,001 से ₹7,00,000: 5%\n• ₹7,00,001 से ₹10,00,000: 10%\n• ₹10,00,001 से ₹12,00,000: 15%\n• ₹12,00,001 से ₹15,00,000: 20%\n• ₹15,00,000 से अधिक: 30%\n\nवेतनभोगियों के लिए मानक कटौती ₹75,000 है। धारा 87A के तहत ₹7 लाख तक कोई कर नहीं।',
-    tags: ['Income Tax', 'Sec 115BAC', 'CA Inter', 'Tax']
+    title: 'Default New Tax Regime Slabs & ₹12L Rebate (Income-tax Act, 2025 / FY 2025-27)',
+    hindiTitle: 'डिफ़ॉल्ट नई कर व्यवस्था स्लैब एवं ₹12 लाख छूट (आयकर अधिनियम, 2025)',
+    front: 'What are the current Default New Tax Regime slab rates, standard deduction, and rebate limit?',
+    hindiFront: 'वर्तमान डिफ़ॉल्ट नई कर व्यवस्था के अंतर्गत आयकर स्लैब दरें, मानक कटौती एवं छूट सीमा क्या हैं?',
+    back: '• Up to ₹4,00,000: Nil\n• ₹4,00,001 to ₹8,00,000: 5%\n• ₹8,00,001 to ₹12,00,000: 10%\n• ₹12,00,001 to ₹16,00,000: 15%\n• ₹16,00,001 to ₹20,00,000: 20%\n• ₹20,00,001 to ₹24,00,000: 25%\n• Above ₹24,00,000: 30%\n\nStandard deduction for salaried employees is ₹75,000. Full rebate up to ₹60,000 for resident individuals with taxable income ≤ ₹12,00,000 (effectively ₹12,75,000 tax-free for salaried taxpayers).',
+    hindiBack: '• ₹4,00,000 तक: शून्य (Nil)\n• ₹4,00,001 – ₹8,00,000: 5%\n• ₹8,00,001 – ₹12,00,000: 10%\n• ₹12,00,001 – ₹16,00,000: 15%\n• ₹16,00,001 – ₹20,00,000: 20%\n• ₹20,00,001 – ₹24,00,000: 25%\n• ₹24,00,000 से अधिक: 30%\n\nवेतनभोगियों हेतु मानक कटौती ₹75,000 है। ₹12 लाख कर योग्य आय (वेतनभोगियों के लिए ₹12.75 लाख सकल आय) तक पूर्ण कर छूट उपलब्ध है।',
+    tags: ['Income Tax 2025', 'New Regime', 'Rebate', 'CA Inter']
+  },
+  {
+    id: 'fc-gst-20',
+    category: 'Taxation & GST',
+    title: 'GST 2.0 Simplified Rate Architecture (56th GST Council)',
+    hindiTitle: 'जीएसटी 2.0 सरलीकृत कर दर संरचना',
+    front: 'What are the primary tax slabs under GST 2.0 and how were insurance premiums affected?',
+    hindiFront: 'जीएसटी 2.0 के अंतर्गत प्रमुख कर स्लैब क्या हैं और बीमा प्रीमियम पर क्या प्रभाव पड़ा?',
+    back: '• Primary Slabs: Nil (0%), Merit (5%), Standard (18%), Demerit/Sin (40%) + 3% bullion / 0.25% rough diamonds.\n• Old 12% slab abolished (items moved largely to 5% or Nil); most 28% durables/cement/sub-350cc autos moved to 18%.\n• Individual life and health insurance premiums were exempted completely (Nil GST).',
+    hindiBack: '• प्रमुख स्लैब: शून्य (0%), मेरिट (5%), मानक (18%), डीमेरिट/सिन (40%) + 3% बुलियन।\n• पुराना 12% स्लैब समाप्त; अधिकांश 28% उपभोक्ता वस्तुएं व सीमेंट 18% में स्थानांतरित।\n• व्यक्तिगत जीवन और स्वास्थ्य बीमा प्रीमियम पूर्णतः जीएसटी-मुक्त (0%) हो गए।',
+    tags: ['GST 2.0', 'Indirect Tax', 'CA', 'CMA', 'Insurance']
   },
   {
     id: 'fc-4',
@@ -97,5 +108,27 @@ export const flashcardsData: Flashcard[] = [
     back: '• Recovery Point Objective (RPO): The acceptable amount of data loss measured in time backward from disaster event to most recent valid backup. Answers: "How much data can we afford to lose?"\n\n• Recovery Time Objective (RTO): The acceptable duration of downtime between the disaster event and the restoration of business processing. Answers: "How long can we afford to be offline?"',
     hindiBack: '• रिकवरी पॉइंट ऑब्जेक्टिव (RPO): समय में मापा गया स्वीकार्य डेटा नुकसान (आपदा से पहले का बिंदु)। प्रश्न: "हम कितना डेटा खोना सहन कर सकते हैं?"\n\n• रिकवरी टाइम ऑब्जेक्टिव (RTO): आपदा के बाद सेवा बहाल होने तक का अधिकतम स्वीकार्य समय। प्रश्न: "हम कितने समय तक डाउनटाइम सहन कर सकते हैं?"',
     tags: ['CISA', 'Security+', 'DRP', 'BCP', 'Cybersecurity']
+  },
+  {
+    id: 'fc-9',
+    category: 'Ind AS & Accounting',
+    title: 'US CPA Evolution: Core + Discipline Model',
+    hindiTitle: 'यूएस सीपीए इवोल्यूशन: कोर + डिसिप्लिन मॉडल',
+    front: 'What are the 3 mandatory Core sections and 3 Discipline options under US CPA Evolution?',
+    hindiFront: 'यूएस सीपीए इवोल्यूशन के अंतर्गत 3 अनिवार्य कोर सेक्शन और 3 डिसिप्लिन विकल्प कौन से हैं?',
+    back: '• 3 Core Sections (All Mandatory): FAR (Financial Accounting & Reporting), AUD (Auditing & Attestation), REG (Taxation & Regulation).\n• 1 Chosen Discipline: BAR (Business Analysis & Reporting), ISC (Information Systems & Controls), OR TCP (Tax Compliance & Planning).\nPassing score: 75/99 on each section within 30-month rolling window.',
+    hindiBack: '• 3 अनिवार्य कोर सेक्शन: FAR, AUD, और REG।\n• 1 वैकल्पिक डिसिप्लिन: BAR, ISC, या TCP।\nप्रत्येक में न्यूनतम 75 अंक आवश्यक।',
+    tags: ['US CPA', 'AICPA', 'Core+Discipline']
+  },
+  {
+    id: 'fc-10',
+    category: 'Cybersecurity & IT',
+    title: 'ISC2 CISSP 8 Common Body of Knowledge (CBK) Domains',
+    hindiTitle: 'आईएससी2 सीआईएसएसपी के 8 प्रमुख डोमेन',
+    front: 'List all 8 domains tested on the ISC2 CISSP CAT examination.',
+    hindiFront: 'CISSP परीक्षा के 8 प्रमुख CBK डोमेन की सूची बताएं।',
+    back: '1. Security and Risk Management (16%)\n2. Asset Security (10%)\n3. Security Architecture and Engineering (13%)\n4. Communication and Network Security (13%)\n5. Identity and Access Management - IAM (13%)\n6. Security Assessment and Testing (12%)\n7. Security Operations (13%)\n8. Software Development Security (10%)',
+    hindiBack: '1. सुरक्षा व जोखिम प्रबंधन (16%), 2. परिसंपत्ति सुरक्षा (10%), 3. सुरक्षा आर्किटेक्चर (13%), 4. नेटवर्क सुरक्षा (13%), 5. IAM (13%), 6. सुरक्षा मूल्यांकन व परीक्षण (12%), 7. सुरक्षा संचालन (13%), 8. सॉफ्टवेयर विकास सुरक्षा (10%)।',
+    tags: ['CISSP', 'ISC2', 'Cybersecurity']
   }
 ];

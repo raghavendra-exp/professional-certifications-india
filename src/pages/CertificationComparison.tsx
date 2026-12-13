@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Bookmark, Check, X, Building2, Scale, ExternalLink, ArrowRight } from 'lucide-react';
+import { Bookmark, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { certificationsData } from '../data/certifications';
 

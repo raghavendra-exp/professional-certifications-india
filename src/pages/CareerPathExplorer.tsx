@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Briefcase, ArrowRight, TrendingUp, Layers, CheckCircle2 } from 'lucide-react';
+import { TrendingUp } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { careerPathsData } from '../data/careerPaths';
 

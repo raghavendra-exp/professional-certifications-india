@@ -10,26 +10,26 @@ export const questionsData: Question[] = [
     domainId: 'ca-i-p3-d1',
     topicId: 'ca-i-p3-t2',
     difficulty: 'Medium',
-    question: 'Under the default New Tax Regime under Section 115BAC of the Income-tax Act, 1961 for Assessment Year 2025-26/2026-27, what is the maximum rebate available to a resident individual under Section 87A if their total taxable income does not exceed ₹7,00,000?',
-    hindiQuestion: 'आयकर अधिनियम, 1961 की धारा 115BAC के तहत डिफ़ॉल्ट नई कर व्यवस्था में कर निर्धारण वर्ष 2025-26/2026-27 के लिए, यदि निवासी व्यक्ति की कुल कर योग्य आय ₹7,00,000 से अधिक नहीं है, तो धारा 87A के तहत अधिकतम छूट कितनी है?',
+    question: 'Under the default New Tax Regime (FY 2025-26 & Tax Year 2026-27 under Income-tax Act, 2025), what is the maximum income-tax rebate available to a resident individual if their total taxable income does not exceed ₹12,00,000?',
+    hindiQuestion: 'डिफ़ॉल्ट नई कर व्यवस्था (वित्त वर्ष 2025-26 एवं कर वर्ष 2026-27) के अंतर्गत, यदि किसी निवासी व्यक्ति की कुल कर योग्य आय ₹12,00,000 से अधिक नहीं है, तो धारा 87A के तहत अधिकतम कर छूट (Rebate) कितनी है?',
     options: [
-      '₹12,500',
-      '₹20,000',
       '₹25,000',
-      '₹30,000'
+      '₹40,000',
+      '₹60,000',
+      '₹75,000'
     ],
     hindiOptions: [
-      '₹12,500',
-      '₹20,000',
       '₹25,000',
-      '₹30,000'
+      '₹40,000',
+      '₹60,000',
+      '₹75,000'
     ],
     answer: 2,
-    explanation: 'Under Section 87A as amended for Section 115BAC default regime, a resident individual whose total income does not exceed ₹7,00,000 is entitled to a rebate of 100% of income-tax payable or ₹25,000, whichever is less. Hence, tax liability up to ₹7 Lakhs total income is effectively Nil.',
-    hindiExplanation: 'धारा 115BAC नई कर व्यवस्था के तहत, यदि किसी निवासी व्यक्ति की कुल आय ₹7,00,000 से अधिक नहीं है, तो वह देय आयकर के 100% या ₹25,000 (जो भी कम हो) की छूट का हकदार है। अतः ₹7 लाख तक कोई कर नहीं बनता है।',
+    explanation: 'Under the revised default New Tax Regime (slabs starting 0-4L Nil, 4-8L 5%, 8-12L 10%), a resident individual whose net taxable income does not exceed ₹12,00,000 is entitled to a rebate of 100% of tax payable or ₹60,000, whichever is less. Combined with the ₹75,000 standard deduction, salaried income up to ₹12,75,000 is effectively tax-free.',
+    hindiExplanation: 'संशोधित डिफ़ॉल्ट नई कर व्यवस्था (0-4 लाख शून्य, 4-8 लाख 5%, 8-12 लाख 10%) के तहत ₹12,00,000 तक की कर योग्य आय वाले निवासी व्यक्ति को ₹60,000 तक की पूर्ण कर छूट मिलती है। ₹75,000 मानक कटौती के साथ वेतनभोगी की ₹12.75 लाख तक की आय कर-मुक्त हो जाती है।',
     sourceType: 'VERIFIED PYQ',
-    source: 'ICAI CA Intermediate Direct Tax Examination & Finance Act Amendments',
-    tags: ['Income Tax', 'Sec 115BAC', 'Sec 87A', 'CA Inter'],
+    source: 'ICAI CA Intermediate Direct Tax & Income-tax Act, 2025 Provisions',
+    tags: ['Income Tax 2025', 'New Regime', 'Sec 87A', 'CA Inter'],
     negativeMarkingValue: 0
   },
   {
@@ -556,6 +556,448 @@ export const questionsData: Question[] = [
     sourceType: 'VERIFIED PYQ',
     source: 'PMI PMP Examination Practice: Earned Value Management (EVM)',
     tags: ['PMP', 'EVM', 'CPI', 'SPI', 'Project Management'],
+    negativeMarkingValue: 0
+  },
+
+  // --- CA INDIRECT TAX (GST 2.0) & IBC ---
+  {
+    id: 'q-ca-4',
+    certificationId: 'ca',
+    levelId: 'ca-final',
+    paperId: 'ca-fin-p5',
+    domainId: 'ca-fin-p5-d1',
+    topicId: 'ca-fin-p5-t1',
+    difficulty: 'Medium',
+    question: 'Under India’s "GST 2.0" rate rationalization (56th GST Council recommendations effective Sept 2025 / Feb 2026), which traditional GST rate slab was abolished and how were individual health and life insurance premiums classified?',
+    hindiQuestion: 'भारत के "जीएसटी 2.0" दर युक्तिकरण (56वीं जीएसटी परिषद) के अंतर्गत, किस पारंपरिक जीएसटी स्लैब को समाप्त किया गया और व्यक्तिगत स्वास्थ्य व जीवन बीमा प्रीमियम को किस श्रेणी में रखा गया?',
+    options: [
+      '5% slab abolished; Insurance taxed at 12%',
+      '12% slab abolished; Individual health & life insurance premiums moved to Nil (0%) GST',
+      '18% slab abolished; Insurance taxed at 5%',
+      '40% slab abolished; Insurance taxed at 18%'
+    ],
+    hindiOptions: [
+      '5% स्लैब समाप्त; बीमा पर 12% कर',
+      '12% स्लैब समाप्त; व्यक्तिगत स्वास्थ्य एवं जीवन बीमा प्रीमियम पूर्णतः कर-मुक्त (0% GST)',
+      '18% स्लैब समाप्त; बीमा पर 5% कर',
+      '40% स्लैब समाप्त; बीमा पर 18% कर'
+    ],
+    answer: 1,
+    explanation: 'GST 2.0 consolidated the multi-rate structure around two primary rates (5% Merit and 18% Standard), plus Nil (0%) and a 40% demerit/sin tier. The 12% slab was abolished, and individual health and life insurance premiums became exempt (Nil GST).',
+    hindiExplanation: 'जीएसटी 2.0 के अंतर्गत 12% स्लैब समाप्त कर दिया गया और मुख्य दरों को 5% व 18% में समाहित किया गया, जबकि व्यक्तिगत जीवन एवं स्वास्थ्य बीमा प्रीमियम को शून्य (0%) जीएसटी श्रेणी में रखा गया।',
+    sourceType: 'OFFICIAL SAMPLE QUESTION',
+    source: '56th GST Council Decisions & CBIC Rate Notifications',
+    tags: ['GST 2.0', 'Indirect Tax', 'CA Final', 'CMA'],
+    negativeMarkingValue: 0
+  },
+
+  // --- CS (COMPANY SECRETARY) QUESTIONS ---
+  {
+    id: 'q-cs-1',
+    certificationId: 'cs',
+    levelId: 'cs-executive',
+    paperId: 'cs-exec-p2',
+    domainId: 'cs-exec-p2-d1',
+    topicId: 'cs-exec-p2-t1',
+    difficulty: 'Medium',
+    question: 'Under Section 204 of the Companies Act, 2013 read with Rule 9 of Companies (Appointment and Remuneration of Managerial Personnel) Rules, which unlisted public companies must mandatorily annex a Secretarial Audit Report (Form MR-3) by a Practicing Company Secretary?',
+    hindiQuestion: 'कंपनी अधिनियम, 2013 की धारा 204 के अंतर्गत किन गैर-सूचीबद्ध पब्लिक कंपनियों के लिए प्रैक्टिसिंग कंपनी सेक्रेटरी द्वारा सचिवीय लेखापरीक्षा रिपोर्ट (Form MR-3) संलग्न करना अनिवार्य है?',
+    options: [
+      'Paid-up share capital ≥ ₹10 Crore or Turnover ≥ ₹50 Crore',
+      'Paid-up share capital ≥ ₹50 Crore or Turnover ≥ ₹250 Crore (or outstanding loans/borrowings ≥ ₹100 Crore)',
+      'Paid-up share capital ≥ ₹5 Crore or Net Profit ≥ ₹5 Crore',
+      'All Private Limited Companies regardless of turnover'
+    ],
+    hindiOptions: [
+      'चुकता पूंजी ≥ ₹10 करोड़ या टर्नओवर ≥ ₹50 करोड़',
+      'चुकता पूंजी ≥ ₹50 करोड़ या टर्नओवर ≥ ₹250 करोड़ (अथवा बकाया ऋण ≥ ₹100 करोड़)',
+      'चुकता पूंजी ≥ ₹5 करोड़ या शुद्ध लाभ ≥ ₹5 करोड़',
+      'सभी प्राइवेट लिमिटेड कंपनियां'
+    ],
+    answer: 1,
+    explanation: 'Under Section 204(1) and Rule 9, every listed company and every public company having paid-up share capital ≥ ₹50 Crore OR turnover ≥ ₹250 Crore (as well as every company with outstanding loans/borrowings from banks/PFIs ≥ ₹100 Crore) must annex Form MR-3 Secretarial Audit Report issued by a PCS.',
+    hindiExplanation: 'धारा 204(1) एवं नियम 9 के तहत प्रत्येक सूचीबद्ध कंपनी और ऐसी प्रत्येक पब्लिक कंपनी जिसकी चुकता पूंजी ≥ ₹50 करोड़ या टर्नओवर ≥ ₹250 करोड़ (या बैंक ऋण ≥ ₹100 करोड़) हो, के लिए Form MR-3 अनिवार्य है।',
+    sourceType: 'VERIFIED PYQ',
+    source: 'ICSI CS Executive Paper 2: Company Law & Practice',
+    tags: ['CS', 'Section 204', 'Secretarial Audit', 'MR-3'],
+    negativeMarkingValue: 0
+  },
+  {
+    id: 'q-cs-2',
+    certificationId: 'cs',
+    levelId: 'cs-executive',
+    paperId: 'cs-exec-p2',
+    domainId: 'cs-exec-p2-d1',
+    topicId: 'cs-exec-p2-t1',
+    difficulty: 'Hard',
+    question: 'Under Secretarial Standard-1 (SS-1) issued by ICSI, what is the minimum notice period required for convening a Board Meeting in normal circumstances, and what is the maximum permissible gap between two consecutive Board Meetings under Section 173 of Companies Act, 2013?',
+    hindiQuestion: 'ICSI द्वारा जारी सचिवीय मानक-1 (SS-1) के तहत बोर्ड मीटिंग बुलाने हेतु सामान्य न्यूनतम नोटिस अवधि क्या है, तथा धारा 173 के अंतर्गत दो क्रमिक बोर्ड बैठकों के बीच अधिकतम अनुमत अंतराल कितना है?',
+    options: [
+      '7 days notice; maximum 120 days gap between two consecutive meetings',
+      '14 days notice; maximum 90 days gap',
+      '21 clear days notice; maximum 180 days gap',
+      '3 days notice; maximum 120 days gap'
+    ],
+    hindiOptions: [
+      '7 दिन का नोटिस; दो बैठकों के बीच अधिकतम 120 दिन का अंतराल',
+      '14 दिन का नोटिस; अधिकतम 90 दिन का अंतराल',
+      '21 स्पष्ट दिन का नोटिस; अधिकतम 180 दिन का अंतराल',
+      '3 दिन का नोटिस; अधिकतम 120 दिन का अंतराल'
+    ],
+    answer: 0,
+    explanation: 'Section 173(3) & SS-1 require at least 7 days written notice to every director for a Board Meeting (shorter notice allowed if at least one Independent Director is present or decisions are circulated and ratified). Under Section 173(1), at least 4 Board Meetings must be held each year with not more than 120 days intervening between two consecutive meetings.',
+    hindiExplanation: 'धारा 173(3) एवं SS-1 के अनुसार बोर्ड बैठक के लिए कम से कम 7 दिन का नोटिस आवश्यक है और दो क्रमिक बैठकों के बीच 120 दिनों से अधिक का अंतराल नहीं होना चाहिए।',
+    sourceType: 'OFFICIAL SAMPLE QUESTION',
+    source: 'ICSI Secretarial Standards (SS-1) & Companies Act, 2013 Sec 173',
+    tags: ['CS', 'SS-1', 'Board Meeting', 'Section 173'],
+    negativeMarkingValue: 0
+  },
+
+  // --- CMA (COST & MANAGEMENT ACCOUNTING) QUESTIONS ---
+  {
+    id: 'q-cma-1',
+    certificationId: 'cma',
+    levelId: 'cma-final',
+    paperId: 'cma-fin-p17',
+    domainId: 'cma-fin-p17-d1',
+    topicId: 'cma-fin-p17-t1',
+    difficulty: 'Medium',
+    question: 'Under Section 148 of the Companies Act, 2013 and Companies (Cost Records and Audit) Rules, 2014, which form is filed by the Cost Auditor with the Central Government (MCA) to submit the Cost Audit Report within 30 days of receiving the Board-approved report?',
+    hindiQuestion: 'कंपनी अधिनियम, 2013 की धारा 148 के अंतर्गत, कॉस्ट ऑडिटर द्वारा केंद्र सरकार (MCA) को कॉस्ट ऑडिट रिपोर्ट जमा करने हेतु किस फॉर्म का उपयोग किया जाता है?',
+    options: [
+      'Form CRA-1',
+      'Form CRA-2',
+      'Form CRA-3 (submitted by auditor to Board) & Form CRA-4 (filed by company with MCA)',
+      'Form ADT-1'
+    ],
+    hindiOptions: [
+      'फॉर्म CRA-1',
+      'फॉर्म CRA-2',
+      'फॉर्म CRA-3 (ऑडिटर द्वारा बोर्ड को) एवं फॉर्म CRA-4 (कंपनी द्वारा MCA को)',
+      'फॉर्म ADT-1'
+    ],
+    answer: 2,
+    explanation: 'CRA-1 prescribes Cost Accounting Records format; CRA-2 is used by the company to intimate appointment of Cost Auditor; Form CRA-3 is the Cost Audit Report submitted by the Cost Auditor to the Board within 180 days of FY close; Form CRA-4 is filed by the company with the Central Government (MCA) within 30 days of receiving CRA-3.',
+    hindiExplanation: 'CRA-1 लागत रिकॉर्ड प्रारूप है, CRA-2 नियुक्ति सूचना हेतु, CRA-3 कॉस्ट ऑडिटर की रिपोर्ट (बोर्ड को 180 दिनों में) है और CRA-4 कंपनी द्वारा 30 दिनों के भीतर MCA को फाइल किया जाता है।',
+    sourceType: 'VERIFIED PYQ',
+    source: 'ICMAI CMA Final Paper 17: Cost and Management Audit',
+    tags: ['CMA', 'Section 148', 'CRA-3', 'CRA-4', 'Cost Audit'],
+    negativeMarkingValue: 0
+  },
+  {
+    id: 'q-cma-2',
+    certificationId: 'cma',
+    levelId: 'cma-intermediate',
+    paperId: 'cma-i-p8',
+    domainId: 'cma-i-p8-d1',
+    topicId: 'cma-i-p8-t1',
+    difficulty: 'Medium',
+    question: 'In Standard Costing, a manufacturing unit budgeted 4 kg of Material X at ₹50/kg per finished unit. For producing 1,000 units, actual material consumed was 4,200 kg purchased at ₹48/kg. Calculate the Material Cost Variance (MCV).',
+    hindiQuestion: 'स्टैंडर्ड कॉस्टिंग में, एक इकाई के लिए मानक सामग्री 4 किग्रा @ ₹50/किग्रा तय थी। 1,000 इकाइयों के उत्पादन हेतु वास्तविक खपत 4,200 किग्रा @ ₹48/किग्रा रही। कुल सामग्री लागत विचरण (MCV) ज्ञात करें।',
+    options: [
+      '₹1,600 (Adverse)',
+      '₹1,600 (Favorable)',
+      '₹8,400 (Favorable)',
+      '₹10,000 (Adverse)'
+    ],
+    hindiOptions: [
+      '₹1,600 (प्रतिकूल / Adverse)',
+      '₹1,600 (अनुकूल / Favorable)',
+      '₹8,400 (अनुकूल / Favorable)',
+      '₹10,000 (प्रतिकूल / Adverse)'
+    ],
+    answer: 0,
+    explanation: 'Standard Cost for actual output (1,000 units) = (1,000 × 4 kg) × ₹50 = ₹2,00,000. Actual Cost = 4,200 kg × ₹48 = ₹2,01,600. MCV = Standard Cost − Actual Cost = ₹2,00,000 − ₹2,01,600 = ₹1,600 (Adverse), comprising ₹8,400 (F) Price Variance and ₹10,000 (A) Usage Variance.',
+    hindiExplanation: 'मानक लागत = 4,000 किग्रा × ₹50 = ₹2,00,000। वास्तविक लागत = 4,200 किग्रा × ₹48 = ₹2,01,600। अतः विचरण = ₹1,600 प्रतिकूल (Adverse)।',
+    sourceType: 'ORIGINAL PRACTICE',
+    source: 'ICMAI CMA Intermediate Paper 8: Cost Accounting',
+    tags: ['CMA', 'Standard Costing', 'Variance Analysis'],
+    negativeMarkingValue: 0
+  },
+
+  // --- ACCA QUESTIONS ---
+  {
+    id: 'q-acca-1',
+    certificationId: 'acca',
+    levelId: 'acca-strategic',
+    paperId: 'acca-sbr',
+    domainId: 'acca-sbr-d1',
+    topicId: 'acca-sbr-t1',
+    difficulty: 'Hard',
+    question: 'Under IFRS 9 (Financial Instruments), when an entity invests in an equity instrument not held for trading and makes an irrevocable election at initial recognition to classify it at Fair Value Through Other Comprehensive Income (FVTOCI), how are subsequent fair value gains and losses upon disposal treated?',
+    hindiQuestion: 'IFRS 9 के तहत, यदि कोई संस्था ट्रेडिंग के लिए न रखे गए इक्विटी निवेश को FVTOCI (Fair Value Through OCI) में वर्गीकृत करने का अपरिवर्तनीय विकल्प चुनती है, तो बिक्री पर संचित लाभ/हानि का उपचार कैसे होगा?',
+    options: [
+      'Recycled from Other Comprehensive Income (OCI) to Profit or Loss (P&L) upon disposal',
+      'Recognised in OCI and NEVER recycled to Profit or Loss, though transfer within equity reserves is permitted',
+      'Impaired through P&L whenever fair value drops below initial cost',
+      'Amortised using the Effective Interest Rate method'
+    ],
+    hindiOptions: [
+      'बिक्री पर OCI से लाभ-हानि (P&L) खाते में स्थानांतरित किया जाता है',
+      'OCI में दर्ज किया जाता है और कभी भी P&L में रीसायकल नहीं किया जाता (केवल इक्विटी रिज़र्व के भीतर ट्रांसफर संभव है)',
+      'बाज़ार मूल्य कम होने पर P&L में हानि दर्ज की जाती है',
+      'प्रभावी ब्याज दर विधि से अमूर्त किया जाता है'
+    ],
+    answer: 1,
+    explanation: 'Under IFRS 9, for equity instruments irrevocably designated at FVTOCI, all fair value changes remain in OCI and are NEVER reclassified (recycled) to profit or loss upon derecognition (dividends are still recognised in P&L unless a return of capital).',
+    hindiExplanation: 'IFRS 9 के अनुसार FVTOCI के रूप में नामित इक्विटी उपकरणों के उचित मूल्य परिवर्तन OCI में ही रहते हैं और बिक्री पर कभी भी P&L में रीसायकल नहीं होते।',
+    sourceType: 'OFFICIAL SAMPLE QUESTION',
+    source: 'ACCA Strategic Business Reporting (SBR) Technical Curriculum',
+    tags: ['ACCA', 'IFRS 9', 'FVTOCI', 'SBR'],
+    negativeMarkingValue: 0
+  },
+
+  // --- CAIIB QUESTIONS ---
+  {
+    id: 'q-caiib-1',
+    certificationId: 'caiib',
+    levelId: 'caiib-compulsory',
+    paperId: 'caiib-bfm',
+    domainId: 'caiib-bfm-d1',
+    topicId: 'caiib-bfm-t1',
+    difficulty: 'Hard',
+    question: 'Under RBI Basel III Capital Adequacy guidelines for Indian Scheduled Commercial Banks, what is the minimum mandatory Common Equity Tier 1 (CET1) ratio BEFORE adding the Capital Conservation Buffer (CCB), and what is the total CRAR including 2.5% CCB?',
+    hindiQuestion: 'भारतीय अनुसूचित वाणिज्यिक बैंकों के लिए आरबीआई बेसल III मानदंडों के अंतर्गत, पूंजी संरक्षण बफर (CCB) जोड़ने से पहले न्यूनतम CET1 अनुपात क्या है, और 2.5% CCB सहित कुल CRAR कितना है?',
+    options: [
+      'CET1: 4.5% | Total CRAR incl. CCB: 10.5%',
+      'CET1: 5.5% | Total CRAR incl. CCB: 11.5%',
+      'CET1: 7.0% | Total CRAR incl. CCB: 12.5%',
+      'CET1: 5.5% | Total CRAR incl. CCB: 9.0%'
+    ],
+    hindiOptions: [
+      'CET1: 4.5% | CCB सहित कुल CRAR: 10.5%',
+      'CET1: 5.5% | CCB सहित कुल CRAR: 11.5%',
+      'CET1: 7.0% | CCB सहित कुल CRAR: 12.5%',
+      'CET1: 5.5% | CCB सहित कुल CRAR: 9.0%'
+    ],
+    answer: 1,
+    explanation: 'RBI sets stricter capital thresholds than the global BCBS baseline (4.5% CET1 / 8% Total). In India, Scheduled Commercial Banks must maintain minimum 5.5% CET1, 7.0% Tier 1, and 9.0% Total CRAR, PLUS a 2.5% Capital Conservation Buffer (CCB), resulting in 8.0% CET1 and 11.5% total CRAR.',
+    hindiExplanation: 'आरबीआई ने वैश्विक मानक की तुलना में कड़े नियम रखे हैं: न्यूनतम CET1 5.5%, कुल CRAR 9.0% तथा 2.5% CCB मिलाकर कुल 11.5% CRAR अनिवार्य है।',
+    sourceType: 'VERIFIED PYQ',
+    source: 'IIBF CAIIB Bank Financial Management (BFM) & RBI Master Circular on Basel III',
+    tags: ['CAIIB', 'BFM', 'Basel III', 'CRAR', 'RBI'],
+    negativeMarkingValue: 0
+  },
+  {
+    id: 'q-caiib-2',
+    certificationId: 'caiib',
+    levelId: 'caiib-compulsory',
+    paperId: 'caiib-bfm',
+    domainId: 'caiib-bfm-d1',
+    topicId: 'caiib-bfm-t1',
+    difficulty: 'Medium',
+    question: 'Following the RBI Monetary Policy Committee (MPC) decision on December 4, 2026 (where the Policy Repo Rate was hiked by 50 bps to 6.00%), what is the corresponding Standing Deposit Facility (SDF) rate under the LAF corridor?',
+    hindiQuestion: '4 दिसंबर 2026 के आरबीआई एमपीसी निर्णय के बाद (जब नीतिगत रेपो दर को 50 बीपीएस बढ़ाकर 6.00% किया गया), LAF कॉरिडोर के अंतर्गत स्थायी जमा सुविधा (SDF) दर क्या है?',
+    options: [
+      '5.50%',
+      '5.75%',
+      '6.00%',
+      '6.25%'
+    ],
+    hindiOptions: [
+      '5.50%',
+      '5.75%',
+      '6.00%',
+      '6.25%'
+    ],
+    answer: 1,
+    explanation: 'The LAF corridor maintains SDF at 25 bps below the Policy Repo Rate and MSF/Bank Rate at 25 bps above the Policy Repo Rate. With Repo Rate at 6.00% (Dec 4, 2026), SDF = 5.75% and MSF/Bank Rate = 6.25%.',
+    hindiExplanation: 'LAF कॉरिडोर के तहत SDF दर रेपो दर से 25 बीपीएस कम होती है। 6.00% रेपो दर के साथ SDF = 5.75% और MSF = 6.25% है।',
+    sourceType: 'ORIGINAL PRACTICE',
+    source: 'Reserve Bank of India MPC Statement (December 4, 2026)',
+    tags: ['RBI MPC', 'Repo Rate', 'SDF', 'CAIIB', 'JAIIB'],
+    negativeMarkingValue: 0
+  },
+
+  // --- US CPA QUESTIONS ---
+  {
+    id: 'q-cpa-1',
+    certificationId: 'us-cpa',
+    levelId: 'cpa-core',
+    paperId: 'cpa-far',
+    domainId: 'cpa-far-d1',
+    topicId: 'cpa-far-t1',
+    difficulty: 'Medium',
+    question: 'Under US GAAP (ASC 842 - Leases), unlike IFRS 16 / Ind AS 116 which uses a single finance lease model for lessees, how are operating leases treated on the lessee’s Balance Sheet and Income Statement?',
+    hindiQuestion: 'यूएस GAAP (ASC 842) के अंतर्गत, IFRS 16 के विपरीत, ऑपरेटिंग लीज़ (Operating Lease) को पट्टाधारक की बैलेंस शीट और आय विवरण में कैसे दर्ज किया जाता है?',
+    options: [
+      'Kept completely off-balance sheet with only footnote disclosures',
+      'Recognises ROU asset and Lease Liability on Balance Sheet, while recording a single straight-line lease expense in Operating Income',
+      'Capitalised as an intangible asset and tested annually for impairment only',
+      'Expensed only upon cash payment without accruing liabilities'
+    ],
+    hindiOptions: [
+      'बैलेंस शीट से पूरी तरह बाहर केवल फुटनोट में दिखाया जाता है',
+      'बैलेंस शीट पर ROU परिसंपत्ति व लीज़ देयता दर्ज होती है, जबकि आय विवरण में एक समान (Straight-line) कुल लीज़ व्यय दर्ज होता है',
+      'केवल अमूर्त संपत्ति के रूप में दर्ज किया जाता है',
+      'केवल नकद भुगतान पर खर्च दर्ज किया जाता है'
+    ],
+    answer: 1,
+    explanation: 'ASC 842 keeps a dual classification for lessees (Finance vs. Operating). Both recognise an ROU Asset and Lease Liability on the Balance Sheet, but an Operating Lease records a single straight-line lease expense in operating income rather than separating interest and amortisation.',
+    hindiExplanation: 'ASC 842 के तहत दोनों प्रकार की लीज़ बैलेंस शीट पर दर्ज होती हैं, लेकिन ऑपरेटिंग लीज़ में आय विवरण में ब्याज और मूल्यह्रास को अलग करने के बजाय एकल स्ट्रेट-लाइन लीज़ व्यय दिखाया जाता है।',
+    sourceType: 'OFFICIAL SAMPLE QUESTION',
+    source: 'AICPA CPA Exam Blueprint — FAR (ASC 842 Leases)',
+    tags: ['US CPA', 'FAR', 'ASC 842', 'US GAAP'],
+    negativeMarkingValue: 0
+  },
+
+  // --- CIA (INTERNAL AUDIT) QUESTIONS ---
+  {
+    id: 'q-cia-1',
+    certificationId: 'cia',
+    levelId: 'cia-parts',
+    paperId: 'cia-p1',
+    domainId: 'cia-p1-d1',
+    topicId: 'cia-p1-t1',
+    difficulty: 'Medium',
+    question: 'Under the IIA Global Internal Audit Standards (GIAS), to preserve organizational independence, to whom should the Chief Audit Executive (CAE) report functionally vs administratively?',
+    hindiQuestion: 'आईआईए के ग्लोबल इंटरनल ऑडिट स्टैंडर्ड्स (GIAS) के तहत, संगठनात्मक स्वतंत्रता बनाए रखने के लिए मुख्य लेखापरीक्षा अधिकारी (CAE) को कार्यात्मक (Functionally) और प्रशासनिक (Administratively) रूप से किसे रिपोर्ट करना चाहिए?',
+    options: [
+      'Functionally to CFO; Administratively to Audit Committee',
+      'Functionally to the Board / Audit Committee; Administratively to CEO (Senior Management)',
+      'Both functionally and administratively to the Head of Compliance',
+      'Functionally to External Statutory Auditors; Administratively to CFO'
+    ],
+    hindiOptions: [
+      'कार्यात्मक रूप से CFO को; प्रशासनिक रूप से ऑडिट कमेटी को',
+      'कार्यात्मक रूप से बोर्ड / ऑडिट कमेटी को; प्रशासनिक रूप से CEO को',
+      'दोनों रूप से अनुपालन प्रमुख को',
+      'बाहरी सांविधिक ऑडिटर को'
+    ],
+    answer: 1,
+    explanation: 'Dual reporting ensures independence: the CAE reports functionally to the Board / Audit Committee (approving audit charter, budget, CAE appointment/removal, and audit plan) and administratively to the CEO for day-to-day operational facilitation.',
+    hindiExplanation: 'स्वतंत्रता सुनिश्चित करने हेतु CAE कार्यात्मक रूप से बोर्ड/ऑडिट कमेटी को और प्रशासनिक रूप से CEO को रिपोर्ट करता है।',
+    sourceType: 'VERIFIED PYQ',
+    source: 'IIA CIA Part 1 — Global Internal Audit Standards (GIAS)',
+    tags: ['CIA', 'IIA', 'GIAS', 'Internal Audit', 'Independence'],
+    negativeMarkingValue: 0
+  },
+
+  // --- ACTUARIAL SCIENCE (IAI ACET / FIAI) QUESTIONS ---
+  {
+    id: 'q-iai-1',
+    certificationId: 'actuarial-iai',
+    levelId: 'iai-acet',
+    paperId: 'iai-acet-p1',
+    domainId: 'iai-acet-d1',
+    topicId: 'iai-acet-t1',
+    difficulty: 'Medium',
+    question: 'In a motor insurance portfolio, 30% of policyholders are classified as High-Risk (claim probability 0.20) and 70% as Standard-Risk (claim probability 0.05). Given that a randomly selected policyholder filed a claim this year, what is the probability (Bayes’ Theorem) that the policyholder belongs to the High-Risk group?',
+    hindiQuestion: 'एक मोटर बीमा पोर्टफोलियो में 30% पॉलिसीधारक उच्च-जोखिम (दावा संभावना 0.20) और 70% सामान्य-जोखिम (दावा संभावना 0.05) श्रेणी में हैं। यदि किसी चयनित ग्राहक ने इस वर्ष दावा किया है, तो बेज़ प्रमेय (Bayes’ Theorem) के अनुसार उसके उच्च-जोखिम समूह से होने की प्रायिकता क्या है?',
+    options: [
+      '0.300 (30.0%)',
+      '0.485 (48.5%)',
+      '0.632 (63.2%)',
+      '0.750 (75.0%)'
+    ],
+    hindiOptions: [
+      '0.300 (30.0%)',
+      '0.485 (48.5%)',
+      '0.632 (63.2%)',
+      '0.750 (75.0%)'
+    ],
+    answer: 2,
+    explanation: 'Using Bayes’ Theorem: P(Claim) = (0.30 × 0.20) + (0.70 × 0.05) = 0.060 + 0.035 = 0.095. Therefore, P(High-Risk | Claim) = 0.060 / 0.095 = 12 / 19 ≈ 0.6316 (63.2%).',
+    hindiExplanation: 'बेज़ प्रमेय से: P(Claim) = 0.060 + 0.035 = 0.095। अतः P(High-Risk | Claim) = 0.060 / 0.095 ≈ 0.632 (63.2%)।',
+    sourceType: 'ORIGINAL PRACTICE',
+    source: 'Institute of Actuaries of India (IAI) ACET Statistics & CS1 Practice',
+    tags: ['Actuarial', 'IAI', 'ACET', 'Bayes Theorem', 'Probability'],
+    negativeMarkingValue: 0
+  },
+
+  // --- INSURANCE (III & IRDAI IC-38) QUESTIONS ---
+  {
+    id: 'q-iii-1',
+    certificationId: 'insurance-iii',
+    levelId: 'iii-ic38',
+    paperId: 'iii-ic38-p1',
+    domainId: 'ic38-d1',
+    topicId: 'ic38-t1',
+    difficulty: 'Easy',
+    question: 'Under the legal principle of "Uberrimae Fidei" (Utmost Good Faith) in Indian insurance contracts, what is the duty of the proposer (applicant) when completing the proposal form?',
+    hindiQuestion: 'भारतीय बीमा अनुबंधों में "अटमोस्ट गुड फेथ (Uberrimae Fidei - परम सद्भाव)" के कानूनी सिद्धांत के अंतर्गत प्रस्तावक (आवेदक) का मुख्य कर्तव्य क्या है?',
+    options: [
+      'Only answer questions directly asked verbally by the insurance agent',
+      'Voluntarily disclose all material facts accurately that would influence a prudent insurer in assessing the risk or fixing the premium',
+      'Disclose medical history only if claims are filed within 1 year',
+      'Keep pre-existing conditions confidential under privacy law'
+    ],
+    hindiOptions: [
+      'केवल एजेंट द्वारा मौखिक रूप से पूछे गए प्रश्नों का उत्तर देना',
+      'सभी महत्वपूर्ण तथ्यों (Material Facts) का स्वेच्छा से सही प्रकटीकरण करना जो जोखिम या प्रीमियम निर्धारण को प्रभावित करते हैं',
+      'केवल 1 वर्ष के भीतर दावा होने पर चिकित्सा इतिहास बताना',
+      'गोपनीयता के तहत पूर्व बीमारियों को छिपाना'
+    ],
+    answer: 1,
+    explanation: 'Uberrimae Fidei (Utmost Good Faith) distinguishes insurance contracts from ordinary commercial contracts (where Caveat Emptor applies). Non-disclosure or misrepresentation of material facts can render the policy voidable under Section 45 of the Insurance Act, 1938.',
+    hindiExplanation: 'परम सद्भाव (Utmost Good Faith) के अनुसार बीमाधारक को जोखिम मूल्यांकन से जुड़े सभी महत्वपूर्ण तथ्यों को ईमानदारी से प्रकट करना अनिवार्य है, अन्यथा बीमा अधिनियम की धारा 45 के तहत पॉलिसी अमान्य हो सकती है।',
+    sourceType: 'OFFICIAL SAMPLE QUESTION',
+    source: 'Insurance Institute of India (III) IC-38 & IC-01 Official Guide',
+    tags: ['Insurance', 'IC-38', 'IRDAI', 'Uberrimae Fidei'],
+    negativeMarkingValue: 0
+  },
+
+  // --- CISSP (ISC2) QUESTIONS ---
+  {
+    id: 'q-cissp-1',
+    certificationId: 'cissp',
+    levelId: 'cissp-cat',
+    paperId: 'cissp-exam',
+    domainId: 'cissp-d2',
+    topicId: 'cissp-t2',
+    difficulty: 'Hard',
+    question: 'In formal security architecture models (Domain 3), which security model focuses strictly on Confidentiality using the "No Read Up" (Simple Security Property) and "No Write Down" (*-Property) rules?',
+    hindiQuestion: 'औपचारिक सुरक्षा आर्किटेक्चर मॉडल (डोमेन 3) में, कौन सा मॉडल "नो रीड अप" और "नो राइट डाउन" नियमों के माध्यम से पूरी तरह से गोपनीयता (Confidentiality) पर केंद्रित है?',
+    options: [
+      'Biba Integrity Model',
+      'Bell-LaPadula Model',
+      'Clark-Wilson Model',
+      'Brewer and Nash (Chinese Wall) Model'
+    ],
+    hindiOptions: [
+      'बीबा अखंडता (Biba Integrity) मॉडल',
+      'बेल-लापाडुला (Bell-LaPadula) मॉडल',
+      'क्लार्क-विल्सन (Clark-Wilson) मॉडल',
+      'चाइनीज वॉल मॉडल'
+    ],
+    answer: 1,
+    explanation: 'The Bell-LaPadula confidentiality model prevents unauthorized disclosure from higher to lower security clearances via Simple Security ("no read up") and *-Property ("no write down"). By contrast, the Biba model protects Integrity ("no read down, no write up").',
+    hindiExplanation: 'बेल-लापाडुला मॉडल गोपनीयता की रक्षा करता है ("ऊपर न पढ़ें, नीचे न लिखें"), जबकि बीबा मॉडल डेटा अखंडता (Integrity) की रक्षा करता है।',
+    sourceType: 'VERIFIED PYQ',
+    source: 'ISC2 CISSP CBK Domain 3: Security Architecture & Engineering',
+    tags: ['CISSP', 'ISC2', 'Bell-LaPadula', 'Security Architecture'],
+    negativeMarkingValue: 0
+  },
+
+  // --- SHRM-CP (HR) QUESTIONS ---
+  {
+    id: 'q-shrm-1',
+    certificationId: 'shrm-cp',
+    levelId: 'shrm-cp-exam-level',
+    paperId: 'shrm-cp-p1',
+    domainId: 'shrm-d1',
+    topicId: 'shrm-t1',
+    difficulty: 'Medium',
+    question: 'An HR Business Partner learns that a top-performing sales manager consistently bypasses mandatory quarterly performance check-ins and uses informal undocumented verbal warnings before requesting immediate terminations. Under the SHRM BASK Ethical Practice & Consultation competencies, what is the MOST effective first action?',
+    hindiQuestion: 'एक HRBP को पता चलता है कि एक उच्च-प्रदर्शन करने वाला सेल्स मैनेजर अनिवार्य त्रैमासिक समीक्षाओं को दरकिनार कर बिना लिखित दस्तावेजीकरण के सीधे कर्मचारियों को बर्खास्त करने की मांग करता है। SHRM BASK दक्षताओं के अनुसार सर्वोत्तम प्रथम कदम क्या है?',
+    options: [
+      'Approve the termination immediately to retain the high-performing sales manager',
+      'Meet confidentially with the manager to explain legal exposure, equitable due process, and train/establish standardized documentation workflows',
+      'Send a company-wide email criticizing managers who skip HR processes',
+      'Ignore the policy violation unless an employee files a labour court dispute'
+    ],
+    hindiOptions: [
+      'शीर्ष सेल्स मैनेजर को खुश रखने हेतु बर्खास्तगी को तुरंत मंजूरी दे दें',
+      'मैनेजर के साथ गोपनीय बैठक कर कानूनी जोखिम व निष्पक्ष प्रक्रिया समझाएं और मानकीकृत दस्तावेजीकरण लागू करें',
+      'कंपनी-व्यापी ईमेल भेजकर आलोचना करें',
+      'विवाद होने तक अनदेखी करें'
+    ],
+    answer: 1,
+    explanation: 'SHRM-CP Situational Judgment items prioritize proactive partnership, coaching managers on legal/organizational risk (natural justice & Indian labour compliance), and enforcing consistent, fair, and documented HR governance without unnecessary public escalation.',
+    hindiExplanation: 'SHRM-CP परिस्थितिजन्य निर्णय प्रश्नों में निष्पक्ष प्रक्रिया, कानूनी जोखिम के प्रति प्रबंधकों को प्रशिक्षित करने और मानकीकृत दस्तावेजीकरण सुनिश्चित करने को प्राथमिकता दी जाती है।',
+    sourceType: 'ORIGINAL PRACTICE',
+    source: 'SHRM-CP BASK Situational Judgment Framework (Workplace & Ethics)',
+    tags: ['SHRM-CP', 'HRBP', 'Ethical Practice', 'Labour Compliance'],
     negativeMarkingValue: 0
   }
 ];

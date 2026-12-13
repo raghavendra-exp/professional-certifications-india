@@ -18,11 +18,14 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, onNav
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const handleClose = () => {
+    setQuery('');
+    onClose();
+  };
+
   useEffect(() => {
     if (isOpen) {
       setTimeout(() => inputRef.current?.focus(), 50);
-    } else {
-      setQuery('');
     }
   }, [isOpen]);
 
@@ -30,16 +33,16 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, onNav
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
         e.preventDefault();
-        if (isOpen) onClose();
+        if (isOpen) handleClose();
         else onNavigate('search_open');
       }
       if (e.key === 'Escape' && isOpen) {
-        onClose();
+        handleClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose, onNavigate]);
+  });
 
   if (!isOpen) return null;
 
@@ -118,7 +121,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, onNav
             </button>
           )}
           <button
-            onClick={onClose}
+            onClick={handleClose}
             className="text-xs px-2 py-1 bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded font-mono"
           >
             ESC
@@ -139,7 +142,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, onNav
                   key={cert.id}
                   onClick={() => {
                     onNavigate('certification_detail', cert.id);
-                    onClose();
+                    handleClose();
                   }}
                   className="flex items-start p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-blue-500/40 hover:bg-blue-50/40 dark:hover:bg-blue-950/20 text-left transition-all group"
                 >
@@ -175,7 +178,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, onNav
                     key={qItem.id}
                     onClick={() => {
                       onNavigate('practice_hub', qItem.certificationId);
-                      onClose();
+                      handleClose();
                     }}
                     className="w-full p-2.5 text-left rounded-xl border border-slate-100 dark:border-slate-800 hover:border-emerald-500/40 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition-all text-xs sm:text-sm text-slate-700 dark:text-slate-300"
                   >
@@ -208,7 +211,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, onNav
                     key={statute.id}
                     onClick={() => {
                       onNavigate('statutes_library', statute.id);
-                      onClose();
+                      handleClose();
                     }}
                     className="w-full p-2.5 text-left rounded-xl border border-slate-100 dark:border-slate-800 hover:border-purple-500/40 hover:bg-purple-50/40 dark:hover:bg-purple-950/20 transition-all"
                   >
@@ -237,7 +240,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, onNav
                     key={upd.id}
                     onClick={() => {
                       onNavigate('regulatory_updates', upd.id);
-                      onClose();
+                      handleClose();
                     }}
                     className="w-full p-2.5 text-left rounded-xl border border-slate-100 dark:border-slate-800 hover:border-amber-500/40 hover:bg-amber-50/40 dark:hover:bg-amber-950/20 transition-all"
                   >
@@ -264,7 +267,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, onNav
                     key={book.id}
                     onClick={() => {
                       onNavigate('books_library', book.id);
-                      onClose();
+                      handleClose();
                     }}
                     className="w-full p-2.5 text-left rounded-xl border border-slate-100 dark:border-slate-800 hover:border-indigo-500/40 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/20 transition-all"
                   >

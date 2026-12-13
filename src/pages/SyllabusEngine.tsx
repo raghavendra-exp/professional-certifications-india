@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Layers, ChevronDown, ChevronRight, HelpCircle, ArrowRight, Sparkles, BookOpen } from 'lucide-react';
+import { Layers, ChevronDown, HelpCircle, ArrowRight, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { certificationsData } from '../data/certifications';
 
@@ -12,11 +12,7 @@ export const SyllabusEngine: React.FC<SyllabusEngineProps> = ({ initialCertId, o
   const { isHindi } = useLanguage();
   const [selectedCertId, setSelectedCertId] = useState<string>(initialCertId || 'ca');
   const [selectedVersion, setSelectedVersion] = useState<string>('latest.json');
-  const [expandedLevels, setExpandedLevels] = useState<Record<string, boolean>>({
-    'ca-foundation': true,
-    'ca-intermediate': true,
-    'ca-final': true,
-  });
+  const [expandedLevels, setExpandedLevels] = useState<Record<string, boolean>>({});
 
   const cert = certificationsData.find(c => c.id === selectedCertId) || certificationsData[0];
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Briefcase, CheckCircle2, ChevronRight, Scale, BookOpen, AlertCircle } from 'lucide-react';
+import { Briefcase, CheckCircle2, ChevronRight, Scale } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { caseStudiesData } from '../data/caseStudies';
 
@@ -135,6 +135,13 @@ export const CaseStudyLab: React.FC<CaseStudyLabProps> = ({ onNavigate }) => {
             <p className="text-xs text-slate-600 dark:text-slate-300 bg-purple-50 dark:bg-purple-950/30 p-3 rounded-xl border border-purple-200 dark:border-purple-900/40 font-mono break-words">
               {activeCase.applicableRuleOrStandard}
             </p>
+            <button
+              onClick={() => onNavigate('practice_hub', activeCase.certificationId)}
+              className="w-full py-2 px-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 text-xs font-bold flex items-center justify-center gap-1 transition-colors"
+            >
+              <span>{isHindi ? 'संबंधित प्रश्न अभ्यास करें' : 'Practice Related Questions'}</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
           </div>
 
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-3">

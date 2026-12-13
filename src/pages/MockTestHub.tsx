@@ -1,16 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { 
   Clock, 
-  CheckCircle2, 
-  XCircle, 
-  HelpCircle, 
-  Award, 
   RotateCcw, 
-  Bookmark, 
   ChevronRight, 
   ChevronLeft, 
   AlertTriangle,
-  BarChart3,
   ArrowRight
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -47,68 +41,22 @@ export const MockTestHub: React.FC<MockTestHubProps> = ({ initialCertId, onNavig
 
   const startTest = (certId: string) => {
     const certQs = questionsData.filter(q => q.certificationId === certId);
-    const pool = certQs.length >= 5 ? certQs : questionsData.slice(0, 10);
+    const otherQs = questionsData.filter(q => q.certificationId !== certId);
+    const pool = certQs.length >= 5
+      ? certQs
+      : [...certQs, ...otherQs.slice(0, Math.max(0, 6 - certQs.length))];
     
     setTestQuestions(pool);
     setCurrentIndex(0);
     setAnswers({});
     setReviewMarks({});
-    setVisited({ [pool[0]?.id]: true });
+    setVisited(pool[0]?.id ? { [pool[0].id]: true } : {});
     setTimeRemaining(pool.length * 90); // 90 seconds per question
     setTimeSpent(0);
     setTestState('RUNNING');
   };
 
-  // Timer effect
-  useEffect(() => {
-    let timer: ReturnType<typeof setInterval>;
-    if (testState === 'RUNNING' && timeRemaining > 0) {
-
-      timer = setInterval(() => {
-        setTimeRemaining(prev => {
-          if (prev <= 1) {
-            handleSubmit();
-            return 0;
-          }
-          return prev - 1;
-        });
-        setTimeSpent(prev => prev + 1);
-      }, 1000);
-    }
-    return () => clearInterval(timer);
-  }, [testState, timeRemaining]);
-
-  const handleSelectAnswer = (optionIdx: number) => {
-    const currentQ = testQuestions[currentIndex];
-    if (!currentQ) return;
-    setAnswers(prev => ({ ...prev, [currentQ.id]: optionIdx }));
-  };
-
-  const handleClearAnswer = () => {
-    const currentQ = testQuestions[currentIndex];
-    if (!currentQ) return;
-    setAnswers(prev => {
-      const copy = { ...prev };
-      delete copy[currentQ.id];
-      return copy;
-    });
-  };
-
-  const handleToggleReview = () => {
-    const currentQ = testQuestions[currentIndex];
-    if (!currentQ) return;
-    setReviewMarks(prev => ({ ...prev, [currentQ.id]: !prev[currentQ.id] }));
-  };
-
-  const handleNavigateQuestion = (index: number) => {
-    setCurrentIndex(index);
-    const targetQ = testQuestions[index];
-    if (targetQ) {
-      setVisited(prev => ({ ...prev, [targetQ.id]: true }));
-    }
-  };
-
-  const handleSubmit = () => {
+  const handleSubmit = useCallback(() => {
     let correct = 0;
     let wrong = 0;
     let score = 0;
@@ -172,6 +120,59 @@ export const MockTestHub: React.FC<MockTestHubProps> = ({ initialCertId, onNavig
     setResult(finalResult);
     saveMockResult(finalResult);
     setTestState('SUBMITTED');
+  }, [answers, selectedCertId, testQuestions, timeSpent, addErrorLog, saveMockResult]);
+
+  const handleSubmitRef = useRef(handleSubmit);
+  useEffect(() => {
+    handleSubmitRef.current = handleSubmit;
+  }, [handleSubmit]);
+
+  // Timer effect (clean single interval while RUNNING)
+  useEffect(() => {
+    if (testState !== 'RUNNING') return;
+
+    const timer = setInterval(() => {
+      setTimeRemaining(prev => (prev <= 1 ? 0 : prev - 1));
+      setTimeSpent(prev => prev + 1);
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [testState]);
+
+  useEffect(() => {
+    if (testState === 'RUNNING' && timeRemaining === 0) {
+      handleSubmitRef.current();
+    }
+  }, [testState, timeRemaining]);
+
+  const handleSelectAnswer = (optionIdx: number) => {
+    const currentQ = testQuestions[currentIndex];
+    if (!currentQ) return;
+    setAnswers(prev => ({ ...prev, [currentQ.id]: optionIdx }));
+  };
+
+  const handleClearAnswer = () => {
+    const currentQ = testQuestions[currentIndex];
+    if (!currentQ) return;
+    setAnswers(prev => {
+      const copy = { ...prev };
+      delete copy[currentQ.id];
+      return copy;
+    });
+  };
+
+  const handleToggleReview = () => {
+    const currentQ = testQuestions[currentIndex];
+    if (!currentQ) return;
+    setReviewMarks(prev => ({ ...prev, [currentQ.id]: !prev[currentQ.id] }));
+  };
+
+  const handleNavigateQuestion = (index: number) => {
+    setCurrentIndex(index);
+    const targetQ = testQuestions[index];
+    if (targetQ) {
+      setVisited(prev => ({ ...prev, [targetQ.id]: true }));
+    }
   };
 
   const formatTimer = (seconds: number) => {
@@ -207,28 +208,36 @@ export const MockTestHub: React.FC<MockTestHubProps> = ({ initialCertId, onNavig
             <label className="block text-xs font-bold uppercase text-slate-500">
               {isHindi ? 'लक्षित परीक्षा / प्रमाणपत्र चुनें' : 'Select Target Certification'}:
             </label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {certificationsData.slice(0, 8).map(cert => (
-                <button
-                  key={cert.id}
-                  onClick={() => setSelectedCertId(cert.id)}
-                  className={`p-3.5 rounded-2xl border text-left flex items-center gap-2.5 transition-all ${
-                    selectedCertId === cert.id
-                      ? 'border-blue-600 bg-blue-50/60 dark:bg-blue-950/40 shadow-xs'
-                      : 'border-slate-200 dark:border-slate-800 hover:border-slate-300'
-                  }`}
-                >
-                  <span
-                    className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold text-white shrink-0"
-                    style={{ backgroundColor: cert.badgeColor }}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+              {certificationsData.map(cert => {
+                const count = questionsData.filter(q => q.certificationId === cert.id).length;
+                return (
+                  <button
+                    key={cert.id}
+                    onClick={() => setSelectedCertId(cert.id)}
+                    className={`p-3 rounded-2xl border text-left flex items-center gap-2.5 transition-all ${
+                      selectedCertId === cert.id
+                        ? 'border-blue-600 bg-blue-50/60 dark:bg-blue-950/40 shadow-xs'
+                        : 'border-slate-200 dark:border-slate-800 hover:border-slate-300'
+                    }`}
                   >
-                    {cert.acronym}
-                  </span>
-                  <span className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">
-                    {cert.acronym}
-                  </span>
-                </button>
-              ))}
+                    <span
+                      className="w-8 h-8 rounded-lg flex items-center justify-center text-[10px] font-bold text-white shrink-0"
+                      style={{ backgroundColor: cert.badgeColor }}
+                    >
+                      {cert.acronym}
+                    </span>
+                    <div className="min-w-0">
+                      <span className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate block">
+                        {cert.acronym}
+                      </span>
+                      <span className="text-[10px] text-slate-400 font-mono block">
+                        {count} {isHindi ? 'प्रश्न' : 'Qs'}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -246,13 +255,21 @@ export const MockTestHub: React.FC<MockTestHubProps> = ({ initialCertId, onNavig
             </ul>
           </div>
 
-          <button
-            onClick={() => startTest(selectedCertId)}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-2xl shadow-lg shadow-blue-600/30 text-sm transition-all hover:scale-102"
-          >
-            <span>{isHindi ? 'मॉक टेस्ट शुरू करें' : 'Start Timed Mock Exam'}</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <button
+              onClick={() => startTest(selectedCertId)}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-2xl shadow-lg shadow-blue-600/30 text-sm transition-all hover:scale-102"
+            >
+              <span>{isHindi ? 'मॉक टेस्ट शुरू करें' : 'Start Timed Mock Exam'}</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => onNavigate('practice_hub', selectedCertId)}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold rounded-2xl text-sm transition-all"
+            >
+              <span>{isHindi ? 'पहले अभ्यास प्रश्न हल करें' : 'Practice Questions First'}</span>
+            </button>
+          </div>
         </div>
       </div>
     );

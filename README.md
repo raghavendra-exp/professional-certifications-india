@@ -43,21 +43,25 @@ The platform encompasses all 23 statutory and professional domains:
 
 | Category | Primary Certifications Covered | Governing Body / Regulator |
 | :--- | :--- | :--- |
-| **Accounting & Finance** | CA (Chartered Accountancy) — Foundation, Inter, Final, SPOM | ICAI (Statutory) |
+| **Accounting & Finance** | CA (Foundation, Inter, Final, SPOM), US CPA (Evolution Core + Discipline) | ICAI / AICPA & NASBA |
 | **Company Secretarial** | CS (Company Secretary) — CSEET, Executive, Professional | ICSI (Statutory) |
 | **Cost & Management Accounting** | CMA — Foundation, Intermediate, Final | ICMAI (Statutory) |
+| **Internal Audit** | CIA (Certified Internal Auditor — GIAS 3-Part Syllabus) | The IIA / IIA India |
 | **Global Investment** | CFA (Chartered Financial Analyst) — Level I, II, III | CFA Institute (USA) |
 | **Risk Management** | FRM (Financial Risk Manager) — Part I, Part II | GARP (USA) |
 | **Global Accounting** | ACCA (Applied Knowledge, Skills, Strategic Professional) | ACCA (UK) |
 | **Information Systems Audit** | CISA (Certified Information Systems Auditor) | ISACA (USA) |
 | **Banking Certifications** | JAIIB & CAIIB (IE&IFS, PPB, AFM, RBWM, ABM, BFM, ABFM, BRBL) | IIBF |
+| **Insurance & Licensing** | III (Licentiate, Associateship, Fellowship) & IRDAI IC-38 | Insurance Institute of India / IRDAI |
+| **Actuarial Science** | IAI Actuarial (ACET Entrance, Core CS/CM/CB, CP, SP/SA, FIAI) | Institute of Actuaries of India |
 | **Securities & Capital Markets** | NISM Series V-A, VIII, X-A/B, XV, XXI-A | NISM / SEBI |
 | **Project & Agile Management** | PMP (Project Management Professional) PMBOK 7th / ECO | PMI (USA) |
+| **Human Resources** | SHRM-CP (Certified Professional — SHRM BASK) | SHRM |
 | **Statutory Regulatory Exams** | RBI Grade B (General / DEPR / DSIM) Phase 1 & Phase 2 | Reserve Bank of India |
 | **Capital Markets Regulation** | SEBI Grade A (Assistant Manager - General / Legal / IT) | SEBI |
 | **Cloud Computing** | AWS Certified Solutions Architect – Associate (SAA-C03) | Amazon Web Services |
-| **Cybersecurity Baseline** | CompTIA Security+ (SY0-701) | CompTIA |
-| **Taxation & Corporate Law** | Direct Tax, GST, Customs, Companies Act 2013, IBC 2016 | Ministry of Finance / MCA |
+| **Cybersecurity** | ISC2 CISSP (8 CBK Domains CAT) & CompTIA Security+ (SY0-701) | ISC2 / CompTIA |
+| **Taxation & Corporate Law** | Income-tax Act 2025, GST 2.0 (56th GST Council), Companies Act 2013, IBC 2016 | Ministry of Finance / MCA / CBIC |
 
 ---
 
@@ -78,15 +82,17 @@ The platform encompasses all 23 statutory and professional domains:
    - Multi-disciplinary practical case studies for CA Final, CS Professional, and CISA.
    - Multi-step structured analysis with corporate facts, legal issues, applicable sections, and model solutions.
 
-4. **Interactive Financial & Practical Simulators**:
-   - **Indian Tax Regime Simulator (FY 2025–26 / AY 2026–27)**: Real-time side-by-side tax liability comparison between New Tax Regime (Section 115BAC with enhanced standard deduction and slab rebate u/s 87A) and Old Tax Regime (Section 80C, 80D, HRA, 24b).
-   - **DuPont Return on Equity (ROE) Calculator**: Interactive 3-step and 5-step decomposition of Return on Equity into Operating Margin, Asset Turnover, Financial Leverage, Tax Burden, and Interest Burden.
+4. **Interactive Financial, Risk & Governance Simulators**:
+   - **Indian Tax Regime Simulator (Tax Year 2026–27 / Income-tax Act, 2025)**: Real-time side-by-side comparison between New Default Regime (0–4L Nil up to >24L 30%, ₹75k standard deduction, ₹12L u/s 87A rebate making ₹12.75L salaried income tax-free) and Old Tax Regime (80C, 80D, Sec 24b).
+   - **DuPont Return on Equity (ROE) Calculator**: Interactive 3-step ROE decomposition into Net Profit Margin, Asset Turnover, and Financial Leverage.
+   - **Parametric Value at Risk (VaR) Calculator**: 1-Day and T-Day Square-Root-of-Time VaR estimation across 95% and 99% confidence levels.
+   - **SEBI LODR Board & Audit Committee Compliance Checker**: Validates Independent Directors (Reg 17) and Audit Committee 2/3rds independence (Reg 18).
 
 5. **High-Yield Statutes & Standards Library**:
-   - Authoritative summaries and key exam provisions for:
+   - Authoritative summaries and key exam provisions updated for **December 2026**:
      - Companies Act, 2013 (Sec 135 CSR, Sec 138 Internal Audit, Sec 139-147 Statutory Audit, Sec 148 Cost Audit, Sec 204 Secretarial Audit).
-     - Income Tax Act, 1961 (Sec 115BAC, Sec 44AB Tax Audit, Sec 194C/J/Q TDS, Sec 54 Capital Gains).
-     - CGST Act, 2017 & IGST Act, 2017 (Sec 7 Supply, Sec 16 & 17(5) ITC, Reverse Charge).
+     - Income-tax Act, 2025 (effective April 1, 2026, unified Tax Year, revised slabs) & Legacy 1961 Act.
+     - CGST Act, 2017 & IGST Act, 2017 updated with **GST 2.0** (5%, 18%, 40% demerit, Nil GST on individual health/life insurance).
      - Insolvency and Bankruptcy Code (IBC), 2016 (CIRP Timeline, Section 7/9/10, Section 29A disqualification, Section 53 Waterfall).
      - Ind AS 115 (Revenue from Contracts with Customers — 5 Step Model).
      - Ind AS 116 (Leases — Right-of-Use Asset & Lease Liability).
@@ -143,7 +149,7 @@ Toggle seamlessly between English and Hindi at any point without losing exam tim
 ## 💻 Tech Stack
 
 - **Framework**: [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
-- **Bundler**: [Vite 6](https://vite.dev/)
+- **Bundler**: [Vite 8](https://vite.dev/)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
 - **Icons**: [Lucide React](https://lucide.dev/)
 - **State & Storage**: React Context API + LocalStorage Offline Persistence

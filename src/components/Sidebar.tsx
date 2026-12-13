@@ -6,7 +6,6 @@ import {
   FileText, 
   HelpCircle, 
   Clock, 
-  Cpu, 
   Briefcase, 
   Scale, 
   ShieldAlert, 
@@ -178,7 +177,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="flex items-center justify-between">
             <span className="font-semibold text-slate-700 dark:text-slate-300">PWA & Offline Ready</span>
             <span className="px-1.5 py-0.5 rounded text-[9px] bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold">
-              v2026.1
+              v2026.12
             </span>
           </div>
 

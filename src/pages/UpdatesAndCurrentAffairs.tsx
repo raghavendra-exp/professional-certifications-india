@@ -1,21 +1,19 @@
 import React, { useState } from 'react';
 import { 
-  FileText, 
-  TrendingUp, 
   ExternalLink, 
   Calendar, 
-  Sparkles, 
-  Filter, 
-  ArrowRight,
-  ShieldCheck,
-  Building2
+  Sparkles
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { regulatoryAndCurrentAffairsData } from '../data/updatesAndNotifications';
 
-export const UpdatesAndCurrentAffairs: React.FC = () => {
+interface UpdatesAndCurrentAffairsProps {
+  initialFilter?: string;
+}
+
+export const UpdatesAndCurrentAffairs: React.FC<UpdatesAndCurrentAffairsProps> = ({ initialFilter }) => {
   const { isHindi } = useLanguage();
-  const [selectedType, setSelectedType] = useState<string>('ALL');
+  const [selectedType, setSelectedType] = useState<string>(initialFilter || 'ALL');
 
   const filteredUpdates = selectedType === 'ALL'
     ? regulatoryAndCurrentAffairsData

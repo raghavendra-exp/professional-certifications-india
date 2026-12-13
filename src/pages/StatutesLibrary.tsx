@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Scale, ExternalLink, Calendar, ShieldCheck, CheckCircle2, Search, Filter } from 'lucide-react';
+import { Scale, ExternalLink, Search } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { statutesData, standardsFrameworksData } from '../data/statutesAndStandards';
 

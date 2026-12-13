@@ -7,8 +7,7 @@ import {
   Scale, 
   CheckCircle, 
   AlertTriangle, 
-  RotateCcw,
-  Sparkles
+  RotateCcw
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -17,39 +16,46 @@ export const PracticalSimulators: React.FC = () => {
   const [activeSimulator, setActiveSimulator] = useState<'tax' | 'dupont' | 'var' | 'governance'>('tax');
 
   // --- 1. TAX CALCULATOR STATE ---
-  const [taxableSalary, setTaxableSalary] = useState<number>(1200000);
+  const [taxableSalary, setTaxableSalary] = useState<number>(1500000);
   const [otherIncome, setOtherIncome] = useState<number>(100000);
   const [sec80c, setSec80c] = useState<number>(150000);
   const [sec80d, setSec80d] = useState<number>(25000);
   const [homeLoanInterest, setHomeLoanInterest] = useState<number>(200000);
 
-  // Compute New Regime (Section 115BAC)
+  // Compute New Regime (Income-tax Act, 2025 / Section 115BAC revised slabs: FY 2025-26 & Tax Year 2026-27)
   const grossTotal = taxableSalary + otherIncome;
-  const newRegimeStdDeduction = 75000;
+  const newRegimeStdDeduction = taxableSalary > 0 ? Math.min(taxableSalary, 75000) : 0;
   const newNetTaxable = Math.max(0, grossTotal - newRegimeStdDeduction);
 
   let newRegimeTax = 0;
-  if (newNetTaxable > 1500000) {
-    newRegimeTax = (newNetTaxable - 1500000) * 0.30 + 140000;
+  if (newNetTaxable > 2400000) {
+    newRegimeTax = (newNetTaxable - 2400000) * 0.30 + 300000;
+  } else if (newNetTaxable > 2000000) {
+    newRegimeTax = (newNetTaxable - 2000000) * 0.25 + 200000;
+  } else if (newNetTaxable > 1600000) {
+    newRegimeTax = (newNetTaxable - 1600000) * 0.20 + 120000;
   } else if (newNetTaxable > 1200000) {
-    newRegimeTax = (newNetTaxable - 1200000) * 0.20 + 80000;
-  } else if (newNetTaxable > 1000000) {
-    newRegimeTax = (newNetTaxable - 1000000) * 0.15 + 50000;
-  } else if (newNetTaxable > 700000) {
-    newRegimeTax = (newNetTaxable - 700000) * 0.10 + 20000;
-  } else if (newNetTaxable > 300000) {
-    newRegimeTax = (newNetTaxable - 300000) * 0.05;
+    newRegimeTax = (newNetTaxable - 1200000) * 0.15 + 60000;
+  } else if (newNetTaxable > 800000) {
+    newRegimeTax = (newNetTaxable - 800000) * 0.10 + 20000;
+  } else if (newNetTaxable > 400000) {
+    newRegimeTax = (newNetTaxable - 400000) * 0.05;
   }
 
-  // Section 87A rebate for new regime (if taxable income <= 7,00,000, tax is Nil)
-  if (newNetTaxable <= 700000) {
+  // Section 87A rebate under revised New Regime: Full rebate up to ₹60,000 if taxable income ≤ ₹12,00,000 (with marginal relief)
+  if (newNetTaxable <= 1200000) {
     newRegimeTax = 0;
+  } else {
+    const excessAbove12L = newNetTaxable - 1200000;
+    if (newRegimeTax > excessAbove12L) {
+      newRegimeTax = excessAbove12L;
+    }
   }
   const newRegimeCess = newRegimeTax * 0.04;
   const newRegimeTotal = Math.round(newRegimeTax + newRegimeCess);
 
   // Compute Old Regime
-  const oldRegimeStdDeduction = 50000;
+  const oldRegimeStdDeduction = taxableSalary > 0 ? Math.min(taxableSalary, 50000) : 0;
   const oldNetTaxable = Math.max(
     0,
     grossTotal - oldRegimeStdDeduction - sec80c - sec80d - homeLoanInterest
@@ -172,10 +178,26 @@ export const PracticalSimulators: React.FC = () => {
       {activeSimulator === 'tax' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
-            <h3 className="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
-              <DollarSign className="w-5 h-5 text-emerald-500" />
-              <span>{isHindi ? 'आय एवं कटौती इनपुट (AY 2025-26 एवं 2026-27)' : 'Income & Deductions Inputs (AY 2025-26 & 2026-27)'}</span>
-            </h3>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                <DollarSign className="w-5 h-5 text-emerald-500" />
+                <span>{isHindi ? 'आय एवं कटौती इनपुट (Tax Year 2026-27 / आयकर अधिनियम, 2025)' : 'Income & Deductions Inputs (Tax Year 2026-27 / Income-tax Act, 2025)'}</span>
+              </h3>
+              <button
+                type="button"
+                onClick={() => {
+                  setTaxableSalary(1500000);
+                  setOtherIncome(100000);
+                  setSec80c(150000);
+                  setSec80d(25000);
+                  setHomeLoanInterest(200000);
+                }}
+                className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
+                title="Reset inputs"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+              </button>
+            </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div>
@@ -242,11 +264,11 @@ export const PracticalSimulators: React.FC = () => {
             </div>
 
             <div className="p-3 bg-blue-50 dark:bg-blue-950/40 rounded-xl text-[11px] text-blue-900 dark:text-blue-300 space-y-1">
-              <p className="font-bold">{isHindi ? 'वैधानिक नियम नोट:' : 'Statutory Rule Note:'}</p>
+              <p className="font-bold">{isHindi ? 'वैधानिक नियम नोट (Tax Year 2026-27):' : 'Statutory Rule Note (Tax Year 2026-27):'}</p>
               <p>
                 {isHindi
-                  ? 'धारा 115BAC डिफ़ॉल्ट व्यवस्था में ₹75,000 की मानक कटौती स्वतः लागू होती है, और ₹7,00,000 तक धारा 87A के तहत पूर्ण छूट (Rebate) उपलब्ध है।'
-                  : 'Section 115BAC Default Regime automatically grants ₹75,000 standard deduction for salaried staff, and full Section 87A rebate up to ₹7,00,000 net taxable income.'}
+                  ? 'अद्यतन डिफ़ॉल्ट नई कर व्यवस्था में वेतनभोगियों को ₹75,000 की मानक कटौती, 0–4L (0%), 4–8L (5%), 8–12L (10%), 12–16L (15%), 16–20L (20%), 20–24L (25%), >24L (30%) स्लैब और ₹12,00,000 कर योग्य आय (₹12.75 लाख वेतन) तक पूर्ण कर छूट (Rebate) लागू होती है।'
+                  : 'Default New Regime grants ₹75,000 standard deduction for salaried staff, 4-lakh progressive slabs (0–4L Nil, 4–8L 5%, 8–12L 10%, 12–16L 15%, 16–20L 20%, 20–24L 25%, >24L 30%), and full rebate up to ₹12,00,000 taxable income (₹12,75,000 salaried effectively tax-free) with marginal relief.'}
               </p>
             </div>
           </div>
@@ -487,7 +509,7 @@ export const PracticalSimulators: React.FC = () => {
                 ₹{Math.round(oneDayVar).toLocaleString('en-IN')}
               </span>
               <span className="text-[11px] text-slate-400">
-                ({((oneDayVar / portfolioValue) * 100).toFixed(2)}% of Portfolio)
+                ({portfolioValue > 0 ? ((oneDayVar / portfolioValue) * 100).toFixed(2) : '0.00'}% of Portfolio)
               </span>
             </div>
 
@@ -567,6 +589,32 @@ export const PracticalSimulators: React.FC = () => {
                   <option value="NO">No</option>
                 </select>
               </div>
+
+              <div>
+                <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+                  {isHindi ? 'ऑडिट कमेटी कुल सदस्य (SEBI Reg 18)' : 'Audit Committee Total Members (Reg 18)'}
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  value={auditCommitteeMembers}
+                  onChange={e => setAuditCommitteeMembers(Number(e.target.value))}
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono"
+                />
+              </div>
+
+              <div>
+                <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+                  {isHindi ? 'ऑडिट कमेटी में स्वतंत्र निदेशक' : 'Audit Committee Independent Directors'}
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  value={auditCommitteeIndependents}
+                  onChange={e => setAuditCommitteeIndependents(Number(e.target.value))}
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono"
+                />
+              </div>
             </div>
           </div>
 
@@ -592,6 +640,20 @@ export const PracticalSimulators: React.FC = () => {
                   Violation: Top listed entities mandate at least 1 independent woman director under SEBI LODR Reg 17(1)(a).
                 </p>
               )}
+            </div>
+
+            <div className={`p-4 rounded-xl border ${
+              isAuditCompliant ? 'bg-emerald-950/60 border-emerald-800 text-emerald-200' : 'bg-rose-950/60 border-rose-800 text-rose-200'
+            }`}>
+              <div className="flex items-center gap-2">
+                {isAuditCompliant ? <CheckCircle className="w-5 h-5 text-emerald-400" /> : <AlertTriangle className="w-5 h-5 text-rose-400" />}
+                <span className="font-bold text-sm">
+                  {isAuditCompliant ? 'AUDIT COMMITTEE COMPLIANT' : 'AUDIT COMMITTEE NON-COMPLIANT'}
+                </span>
+              </div>
+              <p className="text-xs mt-2">
+                SEBI LODR Reg 18: Minimum 3 directors & ≥ 2/3rds ({Math.ceil(auditCommitteeMembers * (2 / 3))}) must be Independent (Provided: {auditCommitteeIndependents}).
+              </p>
             </div>
           </div>
         </div>

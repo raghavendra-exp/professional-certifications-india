@@ -3,12 +3,7 @@ import {
   ShieldAlert, 
   CheckCircle2, 
   Trash2, 
-  RotateCcw, 
-  HelpCircle, 
-  Filter, 
-  Tag, 
-  Check, 
-  Edit3 
+  Check
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useUserProgress } from '../context/UserProgressContext';

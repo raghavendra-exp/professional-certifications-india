@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Compass, ArrowRight, CheckCircle2, RotateCcw, Award, ChevronRight } from 'lucide-react';
+import { Compass, ArrowRight, CheckCircle2, RotateCcw, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { certificationsData } from '../data/certifications';
 
@@ -21,31 +21,56 @@ export const WhichCertificationWizard: React.FC<WhichCertificationWizardProps> =
     const list = [];
 
     if (primaryInterest === 'ACCOUNTING') {
-      list.push(certificationsData.find(c => c.id === 'ca')!);
-      list.push(certificationsData.find(c => c.id === 'acca')!);
-      list.push(certificationsData.find(c => c.id === 'cma')!);
+      if (quantPreference === 'LOW' || weeklyHours === '5-10') {
+        list.push(certificationsData.find(c => c.id === 'us-cpa')!);
+        list.push(certificationsData.find(c => c.id === 'cia')!);
+        list.push(certificationsData.find(c => c.id === 'acca')!);
+      } else {
+        list.push(certificationsData.find(c => c.id === 'ca')!);
+        list.push(certificationsData.find(c => c.id === 'us-cpa')!);
+        list.push(certificationsData.find(c => c.id === 'cma')!);
+      }
     } else if (primaryInterest === 'INVESTMENT') {
-      list.push(certificationsData.find(c => c.id === 'cfa')!);
-      list.push(certificationsData.find(c => c.id === 'nism')!);
-      list.push(certificationsData.find(c => c.id === 'frm')!);
+      if (quantPreference === 'HIGH') {
+        list.push(certificationsData.find(c => c.id === 'cfa')!);
+        list.push(certificationsData.find(c => c.id === 'actuarial-iai')!);
+        list.push(certificationsData.find(c => c.id === 'frm')!);
+      } else {
+        list.push(certificationsData.find(c => c.id === 'cfa')!);
+        list.push(certificationsData.find(c => c.id === 'nism')!);
+        list.push(certificationsData.find(c => c.id === 'frm')!);
+      }
     } else if (primaryInterest === 'RISK') {
-      list.push(certificationsData.find(c => c.id === 'frm')!);
-      list.push(certificationsData.find(c => c.id === 'caiib')!);
-      list.push(certificationsData.find(c => c.id === 'cfa')!);
+      if (quantPreference === 'HIGH') {
+        list.push(certificationsData.find(c => c.id === 'actuarial-iai')!);
+        list.push(certificationsData.find(c => c.id === 'frm')!);
+        list.push(certificationsData.find(c => c.id === 'cfa')!);
+      } else {
+        list.push(certificationsData.find(c => c.id === 'frm')!);
+        list.push(certificationsData.find(c => c.id === 'insurance-iii')!);
+        list.push(certificationsData.find(c => c.id === 'caiib')!);
+      }
     } else if (primaryInterest === 'LAW') {
       list.push(certificationsData.find(c => c.id === 'cs')!);
       list.push(certificationsData.find(c => c.id === 'sebi-grade-a')!);
-      list.push(certificationsData.find(c => c.id === 'ca')!);
+      list.push(certificationsData.find(c => c.id === 'cia')!);
     } else if (primaryInterest === 'BANKING') {
       list.push(certificationsData.find(c => c.id === 'jaiib')!);
       list.push(certificationsData.find(c => c.id === 'rbi-grade-b')!);
       list.push(certificationsData.find(c => c.id === 'caiib')!);
     } else if (primaryInterest === 'CYBER') {
-      list.push(certificationsData.find(c => c.id === 'cisa')!);
-      list.push(certificationsData.find(c => c.id === 'comptia-sec-plus')!);
-      list.push(certificationsData.find(c => c.id === 'aws-csa')!);
+      if (experienceYears === '5+' || experienceYears === '3-5') {
+        list.push(certificationsData.find(c => c.id === 'cissp')!);
+        list.push(certificationsData.find(c => c.id === 'cisa')!);
+        list.push(certificationsData.find(c => c.id === 'aws-csa')!);
+      } else {
+        list.push(certificationsData.find(c => c.id === 'comptia-sec-plus')!);
+        list.push(certificationsData.find(c => c.id === 'cisa')!);
+        list.push(certificationsData.find(c => c.id === 'aws-csa')!);
+      }
     } else if (primaryInterest === 'PROJECT') {
       list.push(certificationsData.find(c => c.id === 'pmp')!);
+      list.push(certificationsData.find(c => c.id === 'shrm-cp')!);
       list.push(certificationsData.find(c => c.id === 'aws-csa')!);
     } else {
       list.push(certificationsData[0], certificationsData[3], certificationsData[4]);
@@ -214,6 +239,31 @@ export const WhichCertificationWizard: React.FC<WhichCertificationWizardProps> =
                     onClick={() => setWeeklyHours(opt.id)}
                     className={`p-3 rounded-xl border text-center font-medium transition-all ${
                       weeklyHours === opt.id
+                        ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-100 font-bold'
+                        : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase text-slate-500 mb-2">
+                {isHindi ? 'गणना एवं मात्रात्मक रुचि' : 'Quantitative & Analytical Appetite'}
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                {[
+                  { id: 'HIGH', label: 'High Math / Stats (Actuarial, Quant Risk, CFA)' },
+                  { id: 'BALANCED', label: 'Balanced Financial & Legal (CA, FRM, CISA)' },
+                  { id: 'LOW', label: 'Law, Governance & People (CS, CIA, SHRM-CP)' }
+                ].map(opt => (
+                  <button
+                    key={opt.id}
+                    onClick={() => setQuantPreference(opt.id)}
+                    className={`p-3 rounded-xl border text-left font-medium transition-all ${
+                      quantPreference === opt.id
                         ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-100 font-bold'
                         : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50'
                     }`}

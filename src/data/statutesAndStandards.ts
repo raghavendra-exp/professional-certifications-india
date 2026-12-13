@@ -17,7 +17,7 @@ export const statutesData: Statute[] = [
     effectiveDate: 'Phased from September 12, 2013 to Present',
     applicableCertifications: ['CA', 'CS', 'CMA', 'SEBI Grade A', 'RBI Grade B', 'CPA'],
     officialSourceUrl: 'https://www.mca.gov.in/content/mca/global/en/acts-rules/companies-act/companies-act-2013.html',
-    lastVerifiedDate: '2026-06-01',
+    lastVerifiedDate: '2026-12-06',
     summary: 'The primary corporate legislation governing the incorporation, responsibilities of directors, financial reporting, corporate governance, CSR, audit, and winding-up of commercial companies in India.',
     hindiSummary: 'भारत में कंपनियों के गठन, निदेशकों के दायित्व, वित्तीय रिपोर्टिंग, कॉर्पोरेट प्रशासन, सीएसआर और ऑडिट को नियंत्रित करने वाला प्रमुख कॉर्पोरेट विधान।',
     highYieldPoints: [
@@ -30,54 +30,54 @@ export const statutesData: Statute[] = [
   },
   {
     id: 'income-tax-act-1961',
-    name: 'The Income-tax Act, 1961 (Amended by Finance Acts 2024, 2025 & 2026)',
-    hindiName: 'आयकर अधिनियम, 1961 (वित्त अधिनियमों द्वारा संशोधित)',
+    name: 'The Income-tax Act, 2025 (Effective Apr 1, 2026) & Legacy 1961 Act',
+    hindiName: 'आयकर अधिनियम, 2025 (1 अप्रैल 2026 से प्रभावी) एवं पूर्ववर्ती 1961 अधिनियम',
     authority: 'Central Board of Direct Taxes (CBDT), Ministry of Finance, Govt of India',
-    year: 1961,
-    currentStatus: 'CURRENT LAW',
+    year: 2025,
+    currentStatus: 'AMENDED RECENTLY',
     keyAmendments: [
-      'Section 115BAC: New Tax Regime made default tax regime with slab rates up to ₹15 Lakhs and enhanced standard deduction of ₹75,000 for salaried employees.',
-      'Section 87A rebate enhanced up to ₹7,00,000 taxable income (tax payable is Nil under default regime).',
-      'Rationalized Capital Gains Taxation: Short-term capital gains on listed equity increased to 20% (Sec 111A); Long-term capital gains increased to 12.5% with exemption limit of ₹1.25 Lakh (Sec 112A).',
-      'Equalisation levy phase-out & Transfer Pricing safe harbour expansions under Section 92CB.'
+      'Income-tax Act, 2025 & Income-tax Rules, 2026 came into force on April 1, 2026, replacing "Previous Year / Assessment Year" with a unified "Tax Year" (prior years remain under 1961 Act).',
+      'New Tax Regime Slabs (FY 2025-26 & Tax Year 2026-27): 0–₹4L (Nil), ₹4–8L (5%), ₹8–12L (10%), ₹12–16L (15%), ₹16–20L (20%), ₹20–24L (25%), Above ₹24L (30%), with ₹75,000 standard deduction.',
+      'Rebate u/s 87A enhanced up to ₹60,000 for resident individuals with taxable income ≤ ₹12,00,000 (making ₹12,75,000 salaried income effectively tax-free).',
+      'Rationalized Capital Gains: Listed equity STCG @ 20%; LTCG @ 12.5% with ₹1.25 Lakh annual exemption.'
     ],
-    effectiveDate: 'April 1, 1962 (Updated annually via Union Finance Acts)',
+    effectiveDate: 'April 1, 2026 (Income-tax Act, 2025)',
     applicableCertifications: ['CA', 'CMA', 'CS', 'Tax Practitioner', 'RBI Grade B', 'Banking Exams'],
-    officialSourceUrl: 'https://incometaxindia.gov.in/pages/acts/income-tax-act.aspx',
-    lastVerifiedDate: '2026-06-01',
-    summary: 'Comprehensive law governing direct taxation of total income of individuals, HUFs, firms, LLPs, companies, and non-residents in India.',
-    hindiSummary: 'भारत में व्यक्तियों, फर्मों, एलएलपी और कंपनियों की कुल आय पर प्रत्यक्ष कराधान को नियंत्रित करने वाला व्यापक कानून।',
+    officialSourceUrl: 'https://incometaxindia.gov.in',
+    lastVerifiedDate: '2026-12-06',
+    summary: 'Simplified direct tax code governing income taxation across individuals, HUFs, firms, LLPs, companies, and non-residents under the unified Tax Year system.',
+    hindiSummary: 'भारत में एकीकृत "कर वर्ष (Tax Year)" प्रणाली के अंतर्गत व्यक्तियों, फर्मों, एलएलपी और कंपनियों के प्रत्यक्ष कराधान को नियंत्रित करने वाला अद्यतन कानून।',
     highYieldPoints: [
-      'Section 115BAC default slab rates: 0-3L: Nil, 3-7L: 5%, 7-10L: 10%, 10-12L: 15%, 12-15L: 20%, Above 15L: 30%.',
-      'Section 44AB: Tax Audit mandatory if business turnover exceeds ₹1 Crore (or ₹10 Crores if cash transactions ≤ 5% of total turnover).',
-      'Section 92C: Arm’s Length Price calculation methods (CUP, Resale Price, Cost Plus, Profit Split, TNMM).',
-      'Section 194C / 194J / 194Q: TDS on contractor payments, professional fees, and purchase of goods.'
+      'New Default Tax Regime slabs: 0–4L: Nil, 4–8L: 5%, 8–12L: 10%, 12–16L: 15%, 16–20L: 20%, 20–24L: 25%, Above 24L: 30%.',
+      'Salaried Standard Deduction: ₹75,000 (New Regime) vs ₹50,000 (Old Regime); Rebate up to ₹12L taxable income (New) vs ₹5L (Old).',
+      'Tax Audit mandatory if business turnover exceeds ₹1 Crore (or ₹10 Crores if cash receipts/payments ≤ 5%).',
+      'Arm’s Length Price Transfer Pricing methods (CUP, Resale Price, Cost Plus, Profit Split, TNMM) & TDS compliance.'
     ]
   },
   {
     id: 'cgst-act-2017',
-    name: 'The Central Goods and Services Tax (CGST) Act, 2017 & IGST Act, 2017',
-    hindiName: 'केंद्रीय माल एवं सेवा कर (सीजीएसटी) अधिनियम, 2017 एवं आईजीएसटी अधिनियम',
+    name: 'The CGST & IGST Acts, 2017 (Updated with GST 2.0 Rate Structure)',
+    hindiName: 'केंद्रीय एवं एकीकृत जीएसटी अधिनियम, 2017 (जीएसटी 2.0 दर संरचना सहित)',
     authority: 'GST Council / Central Board of Indirect Taxes and Customs (CBIC)',
     year: 2017,
-    currentStatus: 'CURRENT LAW',
+    currentStatus: 'AMENDED RECENTLY',
     keyAmendments: [
-      'Mandatory E-Invoicing implemented for all B2B transactions with aggregate turnover exceeding ₹5 Crores.',
+      'GST 2.0 (56th GST Council, effective Sep 22, 2025 & Feb 1, 2026): 12% slab abolished; streamlined into two primary slabs (5% Merit & 18% Standard) plus 40% Demerit/Sin bracket.',
+      'Individual health insurance and life insurance premiums moved to Nil GST (0%).',
       'Section 16(2)(aa): Mandatory matching of Input Tax Credit with GSTR-2B; no provisional ITC permissible.',
-      'Constitution of GST Appellate Tribunal (GSTAT) principal and state benches.',
-      'Stricter biometric-based Aadhaar authentication for high-risk new GST registrations.'
+      'Mandatory E-Invoicing implemented for B2B transactions above ₹5 Crores aggregate turnover; GSTAT benches operational.'
     ],
-    effectiveDate: 'July 1, 2017 to Present',
-    applicableCertifications: ['CA', 'CMA', 'CS', 'GST Practitioner', 'Tax Professionals'],
+    effectiveDate: 'July 1, 2017 (GST 2.0 effective Sept 2025 / Feb 2026)',
+    applicableCertifications: ['CA', 'CMA', 'CS', 'GST Practitioner', 'Insurance (III)'],
     officialSourceUrl: 'https://cbic-gst.gov.in/gst-acts.html',
-    lastVerifiedDate: '2026-06-01',
-    summary: 'The unified indirect tax statute levying tax on supply of goods or services or both in India, establishing seamless Input Tax Credit across the value chain.',
-    hindiSummary: 'भारत में माल या सेवाओं की आपूर्ति पर एक समान अप्रत्यक्ष कर लगाने वाला कानून, जो मूल्य श्रृंखला में इनपुट टैक्स क्रेडिट प्रदान करता है।',
+    lastVerifiedDate: '2026-12-06',
+    summary: 'The unified indirect tax statute levying tax on supply of goods or services in India under the rationalized GST 2.0 rate architecture.',
+    hindiSummary: 'भारत में जीएसटी 2.0 सरलीकृत दर संरचना (5%, 18%, 40% और 0%) के अंतर्गत माल और सेवाओं की आपूर्ति पर लागू अप्रत्यक्ष कर कानून।',
     highYieldPoints: [
-      'Section 7: Scope of Supply (all forms of supply made or agreed to be made for consideration in course or furtherance of business).',
-      'Section 16: Conditions for claiming ITC (possession of tax invoice, receipt of goods/services, tax actually paid to government, return filed under Sec 39).',
-      'Section 17(5): Blocked Credits (Motor vehicles for transport of persons with seating capacity ≤ 13 with exceptions; food, beverages, outdoor catering; membership of clubs).',
-      'IGST Act Section 10 & 12: Place of Supply provisions for goods and services determining intra-state vs inter-state classification.'
+      'GST 2.0 Slabs: Nil (0%), Merit (5%), Standard (18%), Demerit/Sin (40%), plus 3% bullion & 0.25% rough diamonds.',
+      'Section 16: Conditions for claiming ITC (tax invoice, receipt of goods/services, GSTR-2B match, tax paid to government, Sec 39 return).',
+      'Section 17(5): Blocked Credits (passenger motor vehicles ≤ 13 capacity with exceptions, food/catering, club memberships, immovable property works contract).',
+      'IGST Act Section 10 & 12: Place of Supply rules determining intra-state (CGST+SGST) vs inter-state (IGST) supply.'
     ]
   },
   {
@@ -95,7 +95,7 @@ export const statutesData: Statute[] = [
     effectiveDate: 'December 1, 2015 to Present',
     applicableCertifications: ['CS', 'CA', 'SEBI Grade A', 'CFA', 'CMA'],
     officialSourceUrl: 'https://www.sebi.gov.in/legal/regulations/sep-2015/sebi-listing-obligations-and-disclosure-requirements-regulations-2015-last-amended-on-may-17-2024-_83424.html',
-    lastVerifiedDate: '2026-06-01',
+    lastVerifiedDate: '2026-12-06',
     summary: 'Establishes continuous disclosure, corporate governance norms, board composition requirements, and shareholder protections for all entities listed on recognized stock exchanges in India.',
     hindiSummary: 'मान्यता प्राप्त स्टॉक एक्सचेंजों पर सूचीबद्ध सभी संस्थाओं के लिए कॉर्पोरेट प्रशासन और प्रकटीकरण आवश्यकताओं को नियंत्रित करता है।',
     highYieldPoints: [
@@ -120,7 +120,7 @@ export const statutesData: Statute[] = [
     effectiveDate: 'December 1, 2016 to Present',
     applicableCertifications: ['CA', 'CS', 'CMA', 'IBBI Valuation Exam', 'Banking (JAIIB/CAIIB)', 'RBI Grade B'],
     officialSourceUrl: 'https://www.ibbi.gov.in/legal-framework/act',
-    lastVerifiedDate: '2026-06-01',
+    lastVerifiedDate: '2026-12-06',
     summary: 'Consolidated statutory code governing corporate insolvency, liquidation, individual bankruptcy, and debt resolution in a time-bound creditor-in-control framework.',
     hindiSummary: 'समयबद्ध समाधान रूपरेखा में कॉर्पोरेट दिवाला और परिसमापन को नियंत्रित करने वाली समेकित सांविधिक संहिता।',
     highYieldPoints: [
